@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marché Malin · SES Seconde</title>
+<meta name="description" content="Révise les SES de Seconde en t'amusant : cours interactif, labo des courbes, jeux, quiz et flashcards.">
+<meta name="theme-color" content="#ff5a3c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 30 30 8h24v24L32 54z' fill='%23ffd23f' stroke='%231b1d33' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='44' cy='18' r='4' fill='%231b1d33'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800;6..12,900&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>/*
+VOICE: joyeux, vif, encourageant — un jeu de marché pour ados, jamais enfantin.
+IDEA: le stand de marché : bâches rayées, étiquettes de prix, ardoise à la craie, tickets de caisse.
+PICTURE: une scène de stand en SVG (bâche, cagettes, étiquettes qui se balancent, ardoise avec la croix offre/demande).
+COLOUR and TYPE: tomate #ff5a3c dominant, encre bleue #1d2b6f, jaune étiquette #ffd23f ; Unbounded + Nunito Sans.
+LAYOUT: barre d'en-tête, vues par hash, cartes-étals ; barre d'onglets en bas sur téléphone.
+*/
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#fff8ef,#14162b);
+  --bg2:light-dark(#ffffff,#1d2040);
+  --bg3:light-dark(#fff0dc,#262a52);
+  --ink:light-dark(#1b1d33,#f4f1ea);
+  --ink2:light-dark(#4a4d66,#c3c4d8);
+  --line:light-dark(#ecdcc6,#343868);
+  --tom:#ff5a3c;--tom2:light-dark(#e6401f,#ff7a5e);
+  --blue:light-dark(#1d2b6f,#8fa2ff);--blueBg:light-dark(#1d2b6f,#2b3680);
+  --sun:#ffd23f;--sunInk:#3a2a00;
+  --ok:light-dark(#11865a,#4fdc9f);--okBg:light-dark(#dff6ea,#163d31);
+  --ko:light-dark(#c62f2f,#ff8a8a);--koBg:light-dark(#fde3e0,#4a1f26);
+  --chalk:#24323a;
+  --r:20px;--sh:0 2px 0 var(--line),0 14px 30px -18px light-dark(#7a4a1a55,#00000099);
+  --ft:'Unbounded',system-ui,sans-serif;--fb:'Nunito Sans',system-ui,sans-serif;
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--fb);overflow-x:clip;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:10px}
+h1,h2,h3{font-family:var(--ft);line-height:1.08;text-wrap:balance;margin:0 0 .4em;letter-spacing:-.01em}
+h1{font-size:clamp(30px,5.4vw,50px)}h2{font-size:clamp(24px,3.6vw,34px)}h3{font-size:19px}
+p{margin:.3em 0 .8em}
+.muted{color:var(--ink2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+
+/* awning */
+.awn{height:22px;background:repeating-linear-gradient(90deg,var(--tom) 0 44px,#fff8ef 44px 88px);position:relative}
+.awn::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;background:radial-gradient(circle at 22px 0,var(--tom) 21px,transparent 22px) 0 0/88px 12px repeat-x,radial-gradient(circle at 22px 0,#fff8ef 21px,transparent 22px) 44px 0/88px 12px repeat-x}
+:root[data-theme=dark] .awn,:root[data-theme=dark] .awn::after{filter:brightness(.92)}
+
+/* header */
+header.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topin{display:flex;align-items:center;gap:12px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--ft);font-weight:700;font-size:18px;white-space:nowrap}
+.brand svg{width:36px;height:36px;flex:none}
+.brand small{display:block;font:600 12px var(--fb);color:var(--ink2);letter-spacing:0}
+nav.main{display:flex;gap:4px;margin-left:auto;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+nav.main a{flex:none;text-decoration:none;color:var(--ink2);font-weight:800;font-size:15px;padding:9px 12px;border-radius:999px}
+nav.main a.on{background:var(--ink);color:var(--bg)}
+.chips{display:flex;gap:8px;align-items:center;margin-left:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--bg2);border:1px solid var(--line);padding:6px 11px;border-radius:999px;font-weight:800;font-size:14px;white-space:nowrap}
+.chip svg{width:16px;height:16px}
+.iconbtn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);display:grid;place-items:center;flex:none}
+.iconbtn svg{width:20px;height:20px}
+
+/* bottom tabbar (phone) */
+.tabbar{display:none}
+@media(max-width:860px){
+  nav.main{display:none}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg2);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--ink2);font-size:12px;font-weight:800;padding:4px 0;min-height:48px;justify-content:center;border-radius:12px}
+  .tabbar a svg{width:24px;height:24px}
+  .tabbar a.on{color:var(--tom2)}
+  main{padding-bottom:90px}
+  .chips .chip.xp{display:none}
+}
+
+/* views */
+.view{display:none;animation:rise .35s ease both}
+.view.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.band{padding-block:clamp(24px,4vw,56px)}
+.vhead{display:flex;flex-wrap:wrap;align-items:end;gap:12px 24px;margin-bottom:18px}
+.vhead p{max-width:62ch;margin:0}
+.back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink2);font-weight:800;font-size:15px;margin-bottom:10px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(18px,4vw,48px);align-items:center;padding-top:clamp(20px,3vw,40px)}
+.hero h1 span{display:block;font-size:.5em;font-weight:600;color:var(--tom2);margin-bottom:.35em;font-family:var(--fb);letter-spacing:0}
+.hero .lead{font-size:18px;max-width:52ch}
+.scene{width:100%;aspect-ratio:1.25;max-height:440px}
+.scene svg{width:100%;height:100%;display:block}
+.swing{transform-box:fill-box;transform-origin:50% 0;animation:swing 3.2s ease-in-out infinite alternate}
+.swing.b{animation-duration:2.6s;animation-delay:-1s}
+@keyframes swing{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.scene{max-height:300px}}
+.namebox{display:flex;gap:8px;margin:14px 0 6px;flex-wrap:wrap}
+.namebox input{flex:1 1 180px;height:48px;border-radius:14px;border:2px solid var(--line);background:var(--bg2);padding:0 14px;font-size:16px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:14px;border:0;font-weight:900;font-size:16px;text-decoration:none;background:var(--ink);color:var(--bg);box-shadow:0 4px 0 color-mix(in srgb,var(--ink) 60%,#000);transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 60%,#000)}
+.btn.tom{background:var(--tom);color:#fff;box-shadow:0 4px 0 #b9321a}
+.btn.sun{background:var(--sun);color:var(--sunInk);box-shadow:0 4px 0 #c49a10}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn svg{width:18px;height:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* stats strip */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0 6px}
+.stat{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.stat b{display:block;font-family:var(--ft);font-size:24px;line-height:1.1}
+.stat span{font-size:13px;color:var(--ink2);font-weight:700}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lvlbar{height:12px;border-radius:99px;background:var(--bg3);overflow:hidden;margin-top:6px}
+.lvlbar i{display:block;height:100%;background:linear-gradient(90deg,var(--tom),var(--sun));border-radius:99px;transition:width .6s}
+
+/* activity stalls */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.stall{position:relative;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 16px;box-shadow:var(--sh);transition:transform .15s,box-shadow .15s;overflow:hidden}
+.stall:hover{transform:translateY(-3px)}
+.stall .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;margin-bottom:4px}
+.stall .ic svg{width:30px;height:30px}
+.stall h3{margin:0}
+.stall p{margin:0;color:var(--ink2);font-size:15px}
+.stall .tag{position:absolute;top:14px;right:14px;background:var(--sun);color:var(--sunInk);font-weight:900;font-size:12px;padding:3px 9px;border-radius:6px 999px 999px 6px}
+.c1{background:#ffe1d9;color:#c2361a}.c2{background:#dfe4ff;color:#1d2b6f}.c3{background:#fff1bf;color:#8a6200}.c4{background:#d9f3e8;color:#0d6b47}.c5{background:#f6dcf3;color:#8b2a7e}.c6{background:#dcf1fb;color:#0d5d80}
+:root[data-theme=dark] .ic{filter:saturate(1.2) brightness(.95)}
+.mini{height:6px;border-radius:9px;background:var(--bg3);margin-top:8px;overflow:hidden}.mini i{display:block;height:100%;background:var(--tom)}
+
+/* course */
+.chaps{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.chap{all:unset;cursor:pointer;display:flex;gap:14px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--sh)}
+.chap:focus-visible{outline:3px solid var(--blue)}
+.chap .num{flex:none;width:54px;height:54px;border-radius:14px;background:var(--blueBg);color:#fff;font:700 22px var(--ft);display:grid;place-items:center}
+.chap b{display:block;font-family:var(--ft);font-size:16px;line-height:1.2}
+.chap small{color:var(--ink2);font-weight:700}
+.chap.done .num{background:var(--ok)}
+.reader{max-width:780px;margin:0 auto}
+.steps{display:flex;gap:6px;margin:6px 0 18px}
+.steps i{flex:1;height:7px;border-radius:9px;background:var(--bg3)}
+.steps i.on{background:var(--tom)}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,3vw,30px);box-shadow:var(--sh)}
+.card h2{margin-bottom:.5em}
+.def{background:var(--bg3);border-left:6px solid var(--tom);border-radius:6px 16px 16px 6px;padding:14px 16px;margin:12px 0;font-weight:600}
+.def b:first-child{display:block;font:700 13px var(--ft);color:var(--tom2);margin-bottom:4px;letter-spacing:.02em}
+.ex{border:2px dashed var(--line);border-radius:16px;padding:12px 16px;margin:12px 0}
+.ex b:first-child{color:var(--blue)}
+.memo{background:var(--blueBg);color:#fff;border-radius:16px;padding:14px 16px;margin:12px 0}
+.memo b:first-child{color:var(--sun)}
+.formula{font:700 clamp(16px,2.6vw,20px) var(--ft);background:var(--sun);color:var(--sunInk);border-radius:14px;padding:14px 16px;margin:12px 0;text-align:center;line-height:1.35}
+.bonus{display:inline-block;font:800 12px var(--fb);background:var(--blueBg);color:#fff;border-radius:99px;padding:2px 9px;vertical-align:middle;margin-left:6px}
+.card ul{padding-left:1.2em;margin:.4em 0}.card li{margin:.25em 0}
+.check{margin-top:16px;border-top:2px solid var(--line);padding-top:14px}
+.check h3{font-size:16px;color:var(--tom2)}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.figbox{background:var(--bg);border:1px solid var(--line);border-radius:16px;margin:12px 0;padding:8px}
+.figbox svg{width:100%;height:auto;display:block;max-height:300px}
+
+/* options (quiz) */
+.opts{display:grid;gap:10px;margin:12px 0}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:12px;align-items:center;min-height:54px;padding:12px 14px;border-radius:14px;background:var(--bg);border:2px solid var(--line);font-weight:700;line-height:1.35}
+.opt:focus-visible{outline:3px solid var(--blue)}
+.opt .k{flex:none;width:30px;height:30px;border-radius:9px;background:var(--bg3);display:grid;place-items:center;font:700 14px var(--ft)}
+.opt:hover:not([disabled]){border-color:var(--ink2)}
+.opt.good{background:var(--okBg);border-color:var(--ok)}.opt.good .k{background:var(--ok);color:#fff}
+.opt.bad{background:var(--koBg);border-color:var(--ko)}.opt.bad .k{background:var(--ko);color:#fff}
+.opt[disabled]{cursor:default}
+.fb{border-radius:14px;padding:12px 14px;margin-top:8px;font-weight:600}
+.fb.good{background:var(--okBg)}.fb.bad{background:var(--koBg)}
+.fb b{font-family:var(--ft);font-size:15px}
+
+/* quiz frame */
+.qtop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.qbar{flex:1 1 160px;height:12px;border-radius:99px;background:var(--bg3);overflow:hidden}
+.qbar i{display:block;height:100%;background:var(--tom);transition:width .3s}
+.combo{font:700 14px var(--ft);background:var(--sun);color:var(--sunInk);border-radius:99px;padding:4px 10px}
+.timer{font:700 15px var(--ft);font-variant-numeric:tabular-nums}
+.hearts{display:flex;gap:3px}.hearts svg{width:24px;height:24px}
+.qq{font:700 clamp(18px,2.8vw,23px)/1.3 var(--ft);margin:4px 0 6px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.pill{all:unset;cursor:pointer;padding:9px 14px;border-radius:999px;border:2px solid var(--line);font-weight:800;font-size:15px;background:var(--bg2)}
+.pill.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pill:focus-visible{outline:3px solid var(--blue)}
+.result{text-align:center}
+.result .big{font:800 clamp(48px,10vw,84px)/1 var(--ft);color:var(--tom2)}
+
+/* flashcards */
+.fc-stage{perspective:1400px;max-width:560px;margin:0 auto}
+.fc{position:relative;width:100%;aspect-ratio:1.45;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,1.3,.5,1);cursor:pointer}
+.fc.flip{transform:rotateY(180deg)}
+.fc>div{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:26px;box-shadow:var(--sh)}
+.fc .front{background:var(--tom);color:#fff}
+.fc .front b{font:700 clamp(22px,4.5vw,32px)/1.15 var(--ft)}
+.fc .front small{margin-top:12px;font-weight:800;opacity:.85}
+.fc .backf{background:var(--bg2);border:2px solid var(--line);transform:rotateY(180deg);font-weight:600;font-size:clamp(15px,2.4vw,18px)}
+.fc .backf em{font-style:normal;display:block;margin-top:10px;color:var(--ink2);font-size:.9em}
+.fc-ctl{display:flex;justify-content:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+.fc-count{text-align:center;font-weight:800;color:var(--ink2);margin:10px 0}
+
+/* lab */
+.lab{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.lab{grid-template-columns:1fr}}
+.chart{position:relative;background:var(--chalk);border-radius:22px;padding:10px;box-shadow:inset 0 0 0 8px #8b5a2b,var(--sh)}
+.chart svg{width:100%;height:auto;display:block}
+.ctl{display:grid;gap:12px}
+.slider{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:10px 14px}
+.slider label{display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:15px}
+.slider label span{color:var(--ink2);font-weight:700;white-space:nowrap}
+.slider .who{font-size:12px;font-weight:900;border-radius:6px;padding:1px 7px;margin-right:6px}
+.who.d{background:#ffe1d9;color:#c2361a}.who.o{background:#dfe4ff;color:#1d2b6f}
+input[type=range]{width:100%;height:36px;accent-color:var(--tom);margin:2px 0 0}
+.readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.readout div{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.readout b{display:block;font:700 22px var(--ft)}
+.readout span{font-size:12px;font-weight:800;color:var(--ink2)}
+.explain{margin-top:12px;font-weight:700;background:var(--bg3);border-radius:14px;padding:12px 14px;min-height:56px}
+
+/* shocks game */
+.event{font:700 clamp(18px,3vw,24px)/1.3 var(--ft);margin:6px 0 14px}
+.choice2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.choice3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.choice3{grid-template-columns:1fr}}
+.big-opt{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;min-height:60px;padding:12px;border-radius:16px;background:var(--bg);border:2px solid var(--line);font-weight:900;display:flex;align-items:center;justify-content:center;gap:8px}
+.big-opt.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.big-opt.good{background:var(--okBg);border-color:var(--ok)}.big-opt.bad{background:var(--koBg);border-color:var(--ko)}
+.big-opt svg{width:22px;height:22px}
+.big-opt:focus-visible{outline:3px solid var(--blue)}
+.lbl{font-weight:900;font-size:14px;color:var(--ink2);margin:12px 0 6px}
+
+/* calc */
+.ticket{background:#fffdf8;color:#1b1d33;border-radius:6px;padding:20px 20px 26px;max-width:520px;margin:0 auto;box-shadow:var(--sh);position:relative;font-family:var(--fb);
+  -webkit-mask:radial-gradient(circle 8px at 50% 100%,transparent 98%,#000) 0 0/20px 100% repeat-x;mask:radial-gradient(circle 8px at 50% 100%,transparent 98%,#000) 0 0/20px 100% repeat-x}
+.ticket h3{text-align:center;border-bottom:2px dashed #ccc;padding-bottom:10px}
+.ticket table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.ticket td{padding:6px 0;border-bottom:1px dotted #ddd}.ticket td:last-child{text-align:right;white-space:nowrap;font-weight:800}
+.ticket .ask{margin-top:14px;font-weight:800}
+.ansrow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.ansrow input{flex:1 1 140px;height:50px;border-radius:12px;border:2px solid #ddd;padding:0 12px;font-size:18px;font-weight:800;background:#fff;color:#1b1d33}
+.steps-sol{margin-top:12px;background:#f3f0ff;border-radius:12px;padding:10px 12px;font-weight:700;color:#1b1d33}
+
+/* merchant */
+.stand{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:820px){.stand{grid-template-columns:1fr}}
+.stallsvg{background:var(--bg2);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.stallsvg svg{display:block;width:100%;height:auto}
+.pricebig{font:800 clamp(40px,8vw,64px)/1 var(--ft);text-align:center;margin:6px 0}
+.log{font-size:15px;max-height:220px;overflow:auto;display:grid;gap:6px;margin-top:10px}
+.log div{background:var(--bg3);border-radius:10px;padding:8px 10px}
+.crowd{display:flex;flex-wrap:wrap;gap:3px;min-height:30px;margin:8px 0}
+.crowd i{width:12px;height:12px;border-radius:50%;background:var(--blue);display:block;animation:pop .3s both}
+.crowd i.x{background:var(--ko);opacity:.55}
+.stock{display:flex;flex-wrap:wrap;gap:3px;min-height:30px;margin:8px 0}
+.stock i{width:12px;height:12px;border-radius:3px;background:var(--tom);display:block;animation:pop .3s both}
+.stock i.x{background:var(--ink2);opacity:.4}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--ink2)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+
+/* methodo ordering */
+.order{display:grid;gap:10px;margin:12px 0}
+.ord{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 14px;border-radius:14px;background:var(--bg);border:2px solid var(--line);font-weight:800}
+.ord .n{flex:none;width:32px;height:32px;border-radius:50%;border:2px dashed var(--ink2);display:grid;place-items:center;font:700 14px var(--ft)}
+.ord.set .n{background:var(--tom);border:0;color:#fff}
+.ord.good{border-color:var(--ok);background:var(--okBg)}.ord.bad{border-color:var(--ko);background:var(--koBg)}
+.ord:focus-visible{outline:3px solid var(--blue)}
+
+/* badges */
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.badge{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.badge svg{width:46px;height:46px}
+.badge b{display:block;font-size:14px;margin-top:6px}
+.badge small{display:block;color:var(--ink2);font-size:13px;line-height:1.3}
+.badge.lock{opacity:.4;filter:grayscale(1)}
+
+/* glossary */
+.search{width:100%;height:52px;border-radius:14px;border:2px solid var(--line);background:var(--bg2);padding:0 16px;font-size:16px;margin-bottom:14px}
+.gl{display:grid;gap:10px}
+.gl div{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.gl b{font-family:var(--ft);font-size:15px;color:var(--tom2)}
+
+/* toast + confetti */
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(30px);background:var(--ink);color:var(--bg);font-weight:900;padding:12px 18px;border-radius:14px;z-index:60;opacity:0;transition:.3s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:70;width:100%;height:100%}
+.xpfly{position:fixed;z-index:65;font:800 20px var(--ft);color:var(--tom2);pointer-events:none;animation:fly 1s ease-out forwards}
+@keyframes fly{to{transform:translateY(-70px);opacity:0}}
+
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stall{padding:14px 12px}.stall p{font-size:13px}.stall h3{font-size:15px}.stall .tag{display:none}.stall .ic{width:42px;height:42px}#mastery{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:24px 0 30px;color:var(--ink2);font-size:14px}
+
+/* fiche (print) */
+.fiche{columns:2 320px;column-gap:24px}
+.fiche section{break-inside:avoid;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 16px}
+.fiche h3{color:var(--tom2)}
+.fiche ul{padding-left:1.1em;margin:.3em 0}
+@media screen{.printonly{display:none}}
+@media print{
+  .printonly{font-size:18pt;margin:0 0 10pt}
+  header.top,.tabbar,footer,.noprint,.awn{display:none!important}
+  body{background:#fff;color:#000;font-size:11pt}
+  .view{display:none!important}#v-fiche{display:block!important}
+  .fiche section{border:1px solid #bbb;box-shadow:none;background:#fff}
+  main{padding:0}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h7M8 11h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lab" viewBox="0 0 24 24"><path d="M3 3v18h18M6 6l12 12M6 18 18 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-quiz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6M12 17h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-game" viewBox="0 0 24 24"><path d="M6 8h12a4 4 0 0 1 4 4v1a4 4 0 0 1-7 2.6L14 14h-4l-1 1.6A4 4 0 0 1 2 13v-1a4 4 0 0 1 4-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 11v3M5.5 12.5h3M16 12h.01M18 13.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor"/></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9l2-5h14l2 5M3 9h18M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M5 12v8h14v-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 6.5h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 22c4 0 7-3 7-7 0-3-2-5-3-7-1 2-2 3-3 3 0-3-1-6-4-9 0 4-4 6-4 12 0 5 3 8 7 8z" fill="currentColor"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z" fill="currentColor"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="currentColor"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrowR" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrowL" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-slide" viewBox="0 0 24 24"><path d="M4 18 20 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="9" cy="14.2" r="3" fill="currentColor"/></symbol>
+  <symbol id="i-badge" viewBox="0 0 48 48"><path d="M24 3l5.5 4.5 7-1 2.2 6.8 6.3 3.2-2 6.8 2 6.8-6.3 3.2-2.2 6.8-7-1L24 45l-5.5-4.5-7 1-2.2-6.8L3 31.5 5 24.7 3 17.9l6.3-3.2 2.2-6.8 7 1z" fill="#ffd23f" stroke="#c49a10" stroke-width="2"/><circle cx="24" cy="24" r="10" fill="#ff5a3c"/><path d="m24 17 2 4.3 4.6.5-3.4 3.1 1 4.6L24 27.2l-4.2 2.3 1-4.6-3.4-3.1 4.6-.5z" fill="#fff"/></symbol>
+  <symbol id="logo" viewBox="0 0 64 64"><path d="M6 30 28 6h28v28L32 58z" fill="#ffd23f" stroke="#1b1d33" stroke-width="4" stroke-linejoin="round"/><circle cx="45" cy="17" r="4.5" fill="#1b1d33"/><circle cx="26" cy="32" r="3" fill="#1b1d33"/><circle cx="36" cy="38" r="3" fill="#1b1d33"/><path d="M25 43c3 3 8 3 11 0" fill="none" stroke="#1b1d33" stroke-width="3" stroke-linecap="round"/></symbol>
+ </defs>
+</svg>
+
+<div class="awn" aria-hidden="true"></div>
+<header class="top">
+ <div class="wrap topin">
+  <a class="brand" href="#accueil"><svg><use href="#logo"/></svg><span>Marché Malin<small>SES · Seconde</small></span></a>
+  <nav class="main" aria-label="Navigation principale">
+   <a href="#accueil" data-nav="accueil">Accueil</a><a href="#cours" data-nav="cours">Cours</a><a href="#labo" data-nav="labo">Labo</a><a href="#quiz" data-nav="quiz">Quiz</a><a href="#cartes" data-nav="cartes">Cartes</a><a href="#jeux" data-nav="jeux">Jeux</a><a href="#fiche" data-nav="fiche">Fiche</a>
+  </nav>
+  <div class="chips">
+   <span class="chip xp" title="Points d'expérience"><svg style="color:var(--tom)"><use href="#i-star"/></svg><span id="hxp">0</span> XP</span>
+   <span class="chip" title="Jours de révision d'affilée"><svg style="color:#ff8a00"><use href="#i-fire"/></svg><span id="hstreak">1</span></span>
+   <button class="iconbtn" id="soundBtn" aria-label="Couper le son"><svg><use href="#i-sound"/></svg></button>
+  </div>
+ </div>
+</header>
+
+<main>
+<!-- ACCUEIL -->
+<section class="view" id="v-accueil">
+ <div class="wrap">
+  <div class="hero">
+   <div>
+    <h1><span id="hello">Bienvenue au marché !</span>Révise les SES comme on fait son marché.</h1>
+    <p class="lead">Cours interactif, labo des courbes, stand à tenir, chocs du marché, quiz chrono et flashcards : tout le programme du chapitre, en jouant.</p>
+    <form class="namebox" id="nameForm"><input id="nameIn" maxlength="20" placeholder="Ton prénom" aria-label="Ton prénom" autocomplete="given-name"><button class="btn" type="submit">C'est moi</button></form>
+    <div class="row" style="margin-top:10px"><a class="btn tom" id="contBtn" href="#cours">Commencer le cours <svg><use href="#i-arrowR"/></svg></a><a class="btn ghost" href="#defi">Défi final</a></div>
+   </div>
+   <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 500 400">
+     <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd8b5"/><stop offset="1" stop-color="#fff1df"/></linearGradient>
+     <pattern id="stripes" width="60" height="10" patternUnits="userSpaceOnUse"><rect width="30" height="10" fill="#ff5a3c"/><rect x="30" width="30" height="10" fill="#fff8ef"/></pattern></defs>
+     <rect x="10" y="10" width="480" height="380" rx="28" fill="url(#sky)"/>
+     <circle cx="415" cy="72" r="34" fill="#ffd23f"/>
+     <ellipse cx="250" cy="372" rx="215" ry="14" fill="#1b1d33" opacity=".12"/>
+     <!-- poteaux -->
+     <rect x="62" y="96" width="12" height="270" rx="4" fill="#8b5a2b"/><rect x="426" y="96" width="12" height="270" rx="4" fill="#8b5a2b"/>
+     <!-- ardoise -->
+     <g transform="translate(300 150)"><rect width="150" height="112" rx="10" fill="#8b5a2b"/><rect x="8" y="8" width="134" height="96" rx="6" fill="#24323a"/>
+      <path d="M22 20v72h108" fill="none" stroke="#f4f1ea" stroke-width="2.5" opacity=".9"/>
+      <path d="M32 26 124 86" stroke="#ff8a6e" stroke-width="4" stroke-linecap="round"/><path d="M32 86 124 26" stroke="#9fb0ff" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="78" cy="56" r="6" fill="#ffd23f"/><text x="104" y="98" fill="#ff8a6e" font-family="Unbounded" font-size="11" font-weight="700">D</text><text x="104" y="24" fill="#9fb0ff" font-family="Unbounded" font-size="11" font-weight="700">O</text></g>
+     <!-- comptoir -->
+     <rect x="50" y="268" width="400" height="98" rx="10" fill="#1d2b6f"/><rect x="50" y="268" width="400" height="16" rx="6" fill="#2b3c94"/>
+     <g fill="#c98a4b" stroke="#8b5a2b" stroke-width="3"><rect x="80" y="220" width="96" height="52" rx="6"/><rect x="190" y="228" width="96" height="44" rx="6"/></g>
+     <g><circle cx="98" cy="214" r="14" fill="#ff5a3c"/><circle cx="124" cy="210" r="14" fill="#ff7a3c"/><circle cx="150" cy="214" r="14" fill="#ff5a3c"/><circle cx="111" cy="196" r="13" fill="#e8402a"/><circle cx="138" cy="196" r="13" fill="#ff6a4c"/>
+      <circle cx="208" cy="220" r="12" fill="#ffd23f"/><circle cx="232" cy="218" r="12" fill="#ffc21a"/><circle cx="256" cy="220" r="12" fill="#ffd23f"/><circle cx="220" cy="204" r="11" fill="#ffe066"/><circle cx="244" cy="204" r="11" fill="#ffd23f"/></g>
+     <g fill="#fff" opacity=".5"><circle cx="93" cy="208" r="3.5"/><circle cx="119" cy="204" r="3.5"/><circle cx="204" cy="215" r="3"/></g>
+     <!-- bâche -->
+     <path d="M40 66h420l18 44H22z" fill="url(#stripes)"/>
+     <rect x="22" y="104" width="456" height="10" fill="#e6401f"/>
+     <path d="M22 114q19 22 38 0t38 0 38 0 38 0 38 0 38 0 38 0 38 0 38 0 38 0 38 0 38 0v0H22z" fill="#ff5a3c"/>
+     <rect x="150" y="34" width="200" height="40" rx="10" fill="#1d2b6f"/><text x="250" y="61" text-anchor="middle" fill="#fff8ef" font-family="Unbounded" font-size="17" font-weight="700">MARCHÉ MALIN</text>
+     <!-- étiquettes -->
+     <g class="swing"><path d="M120 128v26" stroke="#1b1d33" stroke-width="2"/><g transform="translate(96 152)"><path d="M0 10 10 0h40v34H10z" fill="#ffd23f" stroke="#1b1d33" stroke-width="3" stroke-linejoin="round"/><circle cx="11" cy="17" r="3" fill="#1b1d33"/><text x="30" y="23" text-anchor="middle" font-family="Unbounded" font-size="12" font-weight="800" fill="#1b1d33">2,40€</text></g></g>
+     <g class="swing b"><path d="M236 128v32" stroke="#1b1d33" stroke-width="2"/><g transform="translate(212 158)"><path d="M0 10 10 0h40v34H10z" fill="#fff" stroke="#1b1d33" stroke-width="3" stroke-linejoin="round"/><circle cx="11" cy="17" r="3" fill="#1b1d33"/><text x="30" y="23" text-anchor="middle" font-family="Unbounded" font-size="12" font-weight="800" fill="#ff5a3c">P*</text></g></g>
+     <text x="250" y="330" text-anchor="middle" fill="#fff8ef" font-family="Unbounded" font-size="15" font-weight="600" opacity=".95">offre × demande = prix</text>
+    </svg>
+   </div>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="band">
+   <div class="vhead"><h2>Les stands du marché</h2><p class="muted">Choisis une activité. Chaque bonne réponse te rapporte de l'XP.</p></div>
+   <div class="grid" id="stalls"></div>
+  </div>
+  <div class="band" style="padding-top:0">
+   <div class="vhead"><h2>Ta maîtrise par chapitre</h2></div>
+   <div class="grid" id="mastery"></div>
+  </div>
+  <div class="band" style="padding-top:0">
+   <div class="vhead"><h2>Tes badges</h2><p class="muted" id="badgeCount"></p></div>
+   <div class="badges" id="badges"></div>
+  </div>
+ </div>
+</section>
+
+<!-- COURS -->
+<section class="view" id="v-cours"><div class="wrap band" id="coursBox"></div></section>
+
+<!-- LABO -->
+<section class="view" id="v-labo">
+ <div class="wrap band">
+  <div class="vhead"><div><h2>Le labo des courbes</h2><p class="muted">Bouge les curseurs : regarde quelle courbe se déplace, dans quel sens, et ce que devient le prix d'équilibre.</p></div></div>
+  <div class="lab">
+   <div>
+    <div class="chart"><svg id="labSvg" viewBox="0 0 420 320" role="img" aria-label="Graphique offre et demande"></svg></div>
+    <div class="readout"><div><b id="rP">50 €</b><span>Prix d'équilibre</span></div><div><b id="rQ">50</b><span>Quantité échangée</span></div><div><b id="rS">Équilibre</b><span>Au prix affiché</span></div></div>
+    <div class="explain" id="labExplain">Commence par bouger un curseur à droite.</div>
+   </div>
+   <div class="ctl" id="labCtl"></div>
+  </div>
+ </div>
+</section>
+
+<!-- QUIZ -->
+<section class="view" id="v-quiz"><div class="wrap band"><div class="reader" id="quizBox"></div></div></section>
+
+<!-- CARTES -->
+<section class="view" id="v-cartes"><div class="wrap band" id="cardsBox"></div></section>
+
+<!-- JEUX (hub) -->
+<section class="view" id="v-jeux">
+ <div class="wrap band">
+  <div class="vhead"><div><h2>La fête foraine des SES</h2><p class="muted">Des jeux pour ancrer le cours : chaque jeu travaille une compétence différente.</p></div></div>
+  <div class="grid" id="gamesGrid"></div>
+ </div>
+</section>
+
+<section class="view" id="v-chocs"><div class="wrap band"><div class="reader" id="chocsBox"></div></div></section>
+<section class="view" id="v-stand"><div class="wrap band" id="standBox"></div></section>
+<section class="view" id="v-calculs"><div class="wrap band"><div class="reader" id="calcBox"></div></div></section>
+<section class="view" id="v-methodo"><div class="wrap band"><div class="reader" id="methBox"></div></div></section>
+<section class="view" id="v-defi"><div class="wrap band"><div class="reader" id="defiBox"></div></div></section>
+
+<!-- FICHE -->
+<section class="view" id="v-fiche">
+ <div class="wrap band">
+  <div class="vhead noprint"><div><h2>La fiche de révision</h2><p class="muted">L'essentiel du chapitre sur une page. Parfait la veille du contrôle.</p></div><button class="btn sun" id="printBtn"><svg><use href="#i-print"/></svg>Imprimer / PDF</button></div>
+  <h1 class="printonly">Fiche de révision SES · Seconde — Le marché, coûts et marge, croissance et PIB</h1><div class="fiche" id="ficheBox"></div>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap">Marché Malin · Révisions de SES, classe de Seconde · Ta progression reste enregistrée dans ce navigateur.</div></footer>
+
+<nav class="tabbar" aria-label="Navigation">
+ <a href="#accueil" data-nav="accueil"><svg><use href="#i-home"/></svg>Accueil</a>
+ <a href="#cours" data-nav="cours"><svg><use href="#i-book"/></svg>Cours</a>
+ <a href="#labo" data-nav="labo"><svg><use href="#i-lab"/></svg>Labo</a>
+ <a href="#quiz" data-nav="quiz"><svg><use href="#i-quiz"/></svg>Quiz</a>
+ <a href="#jeux" data-nav="jeux"><svg><use href="#i-game"/></svg>Jeux</a>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<canvas id="confetti"></canvas>
+<script>/* ====== CONTENU PÉDAGOGIQUE — SES Seconde ======
+   Source : notes de cours (chapitre « Le marché », coûts & marge, méthodologie, croissance / PIB).
+   Les éléments marqués « bonus » complètent les notes avec le programme officiel de Seconde. */
+
+const FIG = {
+  /* courbes dessinées en SVG — viewBox 0 0 320 220 */
+  demand: `<svg viewBox="0 0 320 220" role="img" aria-label="Courbe de demande décroissante"><g font-family="Nunito Sans,sans-serif" font-size="12" font-weight="800">
+  <path d="M40 15V190H305" fill="none" stroke="currentColor" stroke-width="2.5" marker-end="url(#ar)"/><path d="M40 15l-5 9h10z" fill="currentColor"/>
+  <text x="46" y="20">Prix</text><text x="250" y="210">Quantité</text>
+  <path d="M70 35L280 175" stroke="#ff5a3c" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="110" cy="62" r="6" fill="#ff5a3c"/><circle cx="220" cy="135" r="6" fill="#ff5a3c"/>
+  <path d="M40 62H110V190M40 135H220V190" fill="none" stroke="currentColor" stroke-dasharray="4 4" opacity=".6"/>
+  <text x="6" y="66">Prix ↑</text><text x="6" y="139">Prix ↓</text><text x="92" y="205">Q ↓</text><text x="205" y="205">Q ↑</text>
+  <text x="232" y="160" fill="#ff5a3c">D</text></g></svg>`,
+  supply: `<svg viewBox="0 0 320 220" role="img" aria-label="Courbe d'offre croissante"><g font-family="Nunito Sans,sans-serif" font-size="12" font-weight="800">
+  <path d="M40 15V190H305" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M40 15l-5 9h10z" fill="currentColor"/>
+  <text x="46" y="20">Prix</text><text x="250" y="210">Quantité</text>
+  <path d="M60 180L280 40" stroke="#4a63ff" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="110" cy="148" r="6" fill="#4a63ff"/><circle cx="170" cy="110" r="6" fill="#4a63ff"/><circle cx="230" cy="72" r="6" fill="#4a63ff"/>
+  <path d="M40 148H110V190M40 110H170V190M40 72H230V190" fill="none" stroke="currentColor" stroke-dasharray="4 4" opacity=".6"/>
+  <text x="16" y="152">P1</text><text x="16" y="114">P2</text><text x="16" y="76">P3</text>
+  <text x="102" y="205">q1</text><text x="162" y="205">q2</text><text x="222" y="205">q3</text><text x="262" y="40" fill="#4a63ff">O</text></g></svg>`,
+  shift: `<svg viewBox="0 0 320 220" role="img" aria-label="Déplacement de la courbe de demande vers la droite"><g font-family="Nunito Sans,sans-serif" font-size="12" font-weight="800">
+  <path d="M40 15V190H305" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M40 15l-5 9h10z" fill="currentColor"/>
+  <text x="46" y="20">Prix</text><text x="250" y="210">Quantité</text>
+  <path d="M60 40L230 175" stroke="#ff5a3c" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+  <path d="M120 40L290 175" stroke="#ff5a3c" stroke-width="5" stroke-linecap="round"/>
+  <path d="M150 100h44" stroke="currentColor" stroke-width="3" marker-end="url(#a2)"/><path d="M196 100l-10-6v12z" fill="currentColor"/>
+  <text x="200" y="168" opacity=".6">D1</text><text x="268" y="160" fill="#ff5a3c">D2</text>
+  <text x="140" y="90">la courbe entière bouge</text></g></svg>`,
+  equi: `<svg viewBox="0 0 320 220" role="img" aria-label="Équilibre du marché à l'intersection des courbes"><g font-family="Nunito Sans,sans-serif" font-size="12" font-weight="800">
+  <path d="M40 15V190H305" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M40 15l-5 9h10z" fill="currentColor"/>
+  <text x="46" y="20">Prix</text><text x="250" y="210">Quantité</text>
+  <path d="M70 40L270 175" stroke="#ff5a3c" stroke-width="5" stroke-linecap="round"/>
+  <path d="M70 175L270 40" stroke="#4a63ff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M40 107.5H170V190" fill="none" stroke="currentColor" stroke-dasharray="4 4" opacity=".7"/>
+  <circle cx="170" cy="107.5" r="8" fill="#ffd23f" stroke="#3a2a00" stroke-width="2"/>
+  <text x="8" y="112">P* 40</text><text x="152" y="205">Q* 40</text>
+  <text x="272" y="172" fill="#ff5a3c">D</text><text x="272" y="44" fill="#4a63ff">O</text><text x="182" y="100">équilibre</text></g></svg>`
+};
+
+const CHAPTERS = [
+ {id:'marche',t:'Le marché',sub:'Définition, formes et rôle',slides:[
+  {t:"Qu'est-ce qu'un marché ?",h:`<div class="def"><b>Définition</b>Le marché est le lieu de rencontre, <u>réel ou virtuel</u>, entre l'<b>offre</b> et la <b>demande</b> d'un bien ou d'un service.</div>
+  <p>C'est sur le marché que se <b>forme le prix</b> : quand l'offre des <b>entreprises</b> rencontre la demande des <b>ménages</b>.</p>
+  <div class="memo"><b>À retenir</b><br>Offreurs = entreprises (producteurs) · Demandeurs = ménages (consommateurs)</div>`,
+   q:{q:"Sur un marché, qui sont en général les demandeurs ?",o:["Les ménages, qui veulent acheter","Les entreprises, qui veulent vendre","L'État, qui fixe tous les prix","Les banques, qui prêtent l'argent"],a:0,e:"Les ménages (consommateurs) expriment la demande ; les entreprises proposent l'offre."}},
+  {t:"Des marchés très différents",h:`<p>Un marché peut prendre plusieurs formes :</p>
+  <ul><li><b>Physique</b> : le marché aux fruits et légumes, une brocante.</li><li><b>Virtuel</b> : la Bourse, un site de vente en ligne.</li></ul>
+  <p>Selon sa taille, il peut être <b>local</b>, <b>national</b> ou <b>mondial</b>.</p>
+  <p>Selon le nombre de vendeurs, il peut être :</p>
+  <ul><li><b>concurrentiel</b> : beaucoup de vendeurs se font concurrence ;</li><li><b>monopolistique</b> : un seul vendeur face à tous les acheteurs.</li></ul>
+  <div class="ex"><b>Exemple</b> — Le marché du pétrole est mondial ; le marché du pain de ton quartier est local.</div>`,
+   q:{q:"La Bourse est un exemple de marché…",o:["virtuel, sans lieu physique unique","physique, comme un marché couvert","local, limité à une seule ville","monopolistique, avec un seul vendeur"],a:0,e:"À la Bourse, les échanges se font surtout par ordinateur : c'est un marché virtuel."}},
+  {t:"À quoi sert le marché ?",h:`<p>Le rôle du marché est de <b>confronter l'offre et la demande</b> pour obtenir le <b>prix d'équilibre</b>.</p>
+  <div class="figbox">${'{{equi}}'}</div>
+  <div class="def"><b>Prix d'équilibre</b>Le prix pour lequel la quantité offerte est égale à la quantité demandée. Sur le graphique, c'est le point où les deux courbes se croisent.</div>`,
+   q:{q:"Le rôle principal du marché est de…",o:["confronter offre et demande pour fixer un prix","garantir un bénéfice à toutes les entreprises","fixer les salaires de tous les travailleurs du pays","empêcher les prix de changer dans le temps"],a:0,e:"La confrontation de l'offre et de la demande fait émerger le prix d'équilibre."}}
+ ]},
+ {id:'demande',t:'La demande',sub:'Loi, courbe et facteurs',slides:[
+  {t:"La demande, c'est quoi ?",h:`<div class="def"><b>Définition</b>La demande d'un bien ou d'un service, c'est la <b>quantité</b> que les agents économiques sont <b>prêts à acheter</b> à un <b>prix donné</b>, pendant une <b>période donnée</b>.</div>
+  <div class="ex"><b>Exemple</b> — Combien de places de cinéma les habitants d'une ville achètent-ils par mois quand la place coûte 10 € ?</div>`,
+   q:{q:"Dans la définition de la demande, il manque : « à un prix donné, pendant… »",o:["une période donnée","une entreprise donnée","une quantité maximale","un salaire minimum"],a:0,e:"La demande se mesure toujours à un prix donné ET sur une période donnée (un mois, un an…)."}},
+  {t:"La loi de la demande",h:`<p>La loi de la demande est une <b>loi en économie</b> (toutes choses égales par ailleurs) :</p>
+  <div class="formula">Prix ↑ ⟹ quantité demandée ↓<br>Prix ↓ ⟹ quantité demandée ↑</div>
+  <p>C'est pourquoi la courbe de demande est <b>décroissante</b>.</p>
+  <div class="figbox">${'{{demand}}'}</div>
+  <div class="ex"><b>Exemple (beurre)</b> — À 4 000 € la tonne, on demande 50 000 t de beurre. À 1 500 € la tonne, on en demande 100 000 t. Plus le prix est bas, plus on achète.</div>
+  <div class="memo"><b>« Toutes choses égales par ailleurs »</b><br>On suppose que seul le prix change : les revenus, les goûts… restent identiques.</div>`,
+   q:{q:"Pourquoi la courbe de demande est-elle décroissante ?",o:["Quand le prix monte, on achète moins","Quand le prix monte, on achète plus","Quand le prix baisse, on produit plus","Quand le prix baisse, on vend moins cher"],a:0,e:"Relation inverse entre prix et quantité demandée : la courbe descend."}},
+  {t:"Mouvement LE LONG de la courbe",h:`<p>Quand <b>seul le prix du bien</b> varie, les consommateurs modifient leurs achats : on parle de <b>mouvement le long de la courbe</b>.</p>
+  <div class="ex"><b>Exemple</b> — La place de cinéma passe de 12 € à 8 €. Les consommateurs vont plus souvent au cinéma : la quantité demandée augmente. On glisse sur la même courbe.</div>
+  <div class="memo"><b>Astuce</b><br>Le prix du bien LUI-MÊME change ? ➜ mouvement le long de la courbe.</div>`,
+   q:{q:"Le prix d'un jeu vidéo baisse de 70 € à 50 €. Sur la courbe de demande de ce jeu…",o:["on se déplace le long de la courbe","toute la courbe part vers la droite","toute la courbe part vers la gauche","la courbe de demande disparaît"],a:0,e:"C'est le prix du bien lui-même qui change : mouvement le long de la courbe."}},
+  {t:"Déplacement DE la courbe",h:`<p>Quand le prix du bien <b>ne change pas</b> mais qu'un <b>autre facteur</b> change, c'est <b>toute la courbe</b> qui se déplace.</p>
+  <div class="figbox">${'{{shift}}'}</div>
+  <ul><li><b>Vers la droite</b> : la demande augmente à chaque prix.</li><li><b>Vers la gauche</b> : à chaque prix, les consommateurs veulent acheter moins.</li></ul>
+  <div class="ex"><b>Exemple</b> — Une campagne de pub met en avant les bienfaits des fruits et légumes. Les consommateurs en veulent plus, même si le prix est identique : la courbe se déplace vers la droite.</div>`,
+   q:{q:"Une étude révèle qu'un soda est mauvais pour la santé. La courbe de demande de ce soda…",o:["se déplace vers la gauche","se déplace vers la droite","ne bouge pas du tout","devient croissante"],a:0,e:"Les goûts changent (pas le prix) : à chaque prix on achète moins ➜ gauche."}},
+  {t:"Les autres facteurs de la demande",h:`<p>La demande ne dépend pas que du prix. Elle varie aussi en fonction de :</p>
+  <ul><li><b>Les revenus</b> : hausse des revenus ➜ hausse de la consommation (et inversement).</li>
+  <li><b>Les goûts, préférences, la mode</b> : ils influencent la consommation.</li>
+  <li><b>Le prix des biens substituables</b> : des biens qui peuvent se remplacer (ex : deux marques de pâte à tartiner, beurre et margarine).</li>
+  <li><b>Le prix des biens complémentaires</b> : des biens consommés ensemble (ex : voiture et essence).</li></ul>
+  <div class="memo"><b>Les pièges classiques</b><br>Prix du <b>substitut</b> ↑ ➜ on se reporte sur MON bien ➜ demande ↑ (droite).<br>Prix du <b>complément</b> ↑ ➜ on utilise moins le duo ➜ demande ↓ (gauche).</div>`,
+   q:{q:"Le prix de l'essence explose. Que devient la demande de grosses voitures ?",o:["Elle baisse : la courbe va à gauche","Elle monte : la courbe va à droite","Rien : seul le prix de la voiture compte","Elle monte : on glisse sur la courbe"],a:0,e:"Voiture et essence sont complémentaires : si l'essence coûte plus cher, on demande moins de voitures."}}
+ ]},
+ {id:'offre',t:"L'offre",sub:'Loi, courbe et déplacements',slides:[
+  {t:"L'offre, c'est quoi ?",h:`<p>Les entreprises prennent des décisions sur le marché : <b>quelles quantités</b> produire et <b>à quel prix</b> vendre.</p>
+  <div class="def"><b>Définition</b>L'offre est la <b>quantité</b> de biens et de services que les <b>producteurs</b> sont <b>prêts à vendre</b> sur un marché à un <b>prix donné</b>, pendant une <b>période donnée</b>.</div>`,
+   q:{q:"Qui exprime l'offre sur un marché ?",o:["Les producteurs qui veulent vendre","Les consommateurs qui veulent acheter","Les salariés qui cherchent un emploi","Les clients qui comparent les prix"],a:0,e:"L'offre vient des producteurs (entreprises)."}},
+  {t:"La loi de l'offre",h:`<p>La loi de l'offre est une <b>relation positive</b> entre le prix de vente et les quantités offertes (toutes choses égales par ailleurs).</p>
+  <div class="formula">Prix ↑ ⟹ quantité offerte ↑<br>Prix ↓ ⟹ quantité offerte ↓</div>
+  <p><b>Pourquoi ?</b> Un prix de vente élevé entraîne des <b>bénéfices</b> pour l'entreprise, et attire d'<b>autres producteurs</b> sur le marché.</p>
+  <div class="figbox">${'{{supply}}'}</div>
+  <p>La courbe d'offre est donc <b>croissante</b>.</p>`,
+   q:{q:"La courbe d'offre est croissante car…",o:["un prix élevé rend la production rentable","un prix élevé fait fuir les consommateurs","un prix bas attire de nouveaux producteurs","un prix bas augmente les bénéfices"],a:0,e:"Plus le prix est élevé, plus produire rapporte : les quantités offertes augmentent."}},
+  {t:"Déplacement de la courbe d'offre",bonus:true,h:`<p>Si le prix du bien reste le même mais qu'un autre facteur change, toute la courbe d'offre se déplace.</p>
+  <ul><li><b>Vers la gauche</b> (offre ↓) : hausse des coûts de production (matières premières, salaires, énergie), mauvaise récolte, départ de producteurs.</li>
+  <li><b>Vers la droite</b> (offre ↑) : progrès technique, baisse des coûts, arrivée de nouveaux producteurs, bonne récolte.</li></ul>
+  <div class="ex"><b>Exemple</b> — Le prix du lait (matière première) augmente : produire du beurre coûte plus cher, les producteurs en proposent moins à chaque prix ➜ l'offre de beurre va à gauche.</div>`,
+   q:{q:"Une nouvelle machine permet de produire plus vite et moins cher. L'offre…",o:["se déplace vers la droite","se déplace vers la gauche","ne bouge pas, seul le prix compte","devient décroissante"],a:0,e:"Progrès technique ➜ coûts ↓ ➜ on peut offrir plus à chaque prix ➜ droite."}}
+ ]},
+ {id:'cout',t:'Coût de production et marge',sub:'Combien ça coûte, combien ça rapporte',slides:[
+  {t:"Le coût de production",h:`<div class="def"><b>Définition</b>Le coût de production est l'ensemble des <b>dépenses supportées par l'entreprise</b> pour fabriquer un bien ou un service.</div>
+  <p>Il se compose de trois éléments :</p>
+  <ul><li><b>Le coût du travail</b> : les salaires, les primes.</li>
+  <li><b>Le coût du capital</b> : les dépenses liées aux équipements (machines, locaux, ordinateurs).</li>
+  <li><b>Les consommations intermédiaires</b> : les biens et services détruits ou transformés au cours du processus de production (matières premières, énergie…).</li></ul>`,
+   q:{q:"La farine utilisée par un boulanger pour faire du pain est…",o:["une consommation intermédiaire","un coût du capital","un coût du travail","une marge de l'entreprise"],a:0,e:"La farine est transformée (détruite) pendant la production : c'est une consommation intermédiaire."}},
+  {t:"La marge",h:`<p>Le prix de vente est important pour l'entreprise : elle va tenir compte de ses <b>coûts de production</b> et de sa <b>marge</b>.</p>
+  <div class="def"><b>Définition</b>La marge correspond à la différence entre le prix de vente et le coût de production.</div>
+  <div class="formula">Marge = Prix de vente − Coût de production</div>
+  <div class="ex"><b>Exemple</b> — Un produit vendu 200 € qui coûte 100 € à produire ➜ marge = 200 − 100 = <b>100 €</b>.</div>
+  <ul><li>Si le <b>prix reste identique</b> et que les <b>coûts augmentent</b> ➜ la marge <b>diminue</b>.</li>
+  <li>Si le <b>prix augmente</b> et que les <b>coûts restent identiques</b> ➜ la marge <b>augmente</b>.</li></ul>`,
+   q:{q:"Un sweat est vendu 45 € et coûte 28 € à produire. Sa marge est de…",o:["17 €","73 €","28 €","45 €"],a:0,e:"Marge = 45 − 28 = 17 €."}},
+  {t:"Étude de cas : deux smartphones",h:`<p>Un fabricant vend deux modèles de smartphone. Le modèle haut de gamme coûte plus cher à produire (batterie, stockage, écran plus performants)…</p>
+  <p>…pourtant les deux sont vendus <b>au même prix</b> !</p>
+  <div class="memo"><b>Conséquence</b><br>Même prix de vente + coût plus élevé ➜ la marge du modèle haut de gamme est plus faible.</div>
+  <p>Le prix de vente ne dépend donc pas que des coûts : il est aussi déterminé par la <b>qualité</b>, le <b>goût</b> des clients, la <b>tendance</b>, l'image de la marque…</p>`,
+   q:{q:"Deux modèles sont vendus au même prix, mais le B coûte plus cher à produire. Donc…",o:["la marge du B est plus faible","la marge du B est plus forte","les deux marges sont égales","le B se vend forcément moins bien"],a:0,e:"Même prix, coût plus haut ➜ marge plus faible."}}
+ ]},
+ {id:'equilibre',t:"L'équilibre du marché",sub:'Prix d’équilibre, excédent, pénurie',bonus:true,slides:[
+  {t:"Le prix d'équilibre",bonus:true,h:`<p>On superpose la courbe de demande (décroissante) et la courbe d'offre (croissante).</p>
+  <div class="figbox">${'{{equi}}'}</div>
+  <div class="def"><b>Équilibre</b>Au point de rencontre : quantité offerte = quantité demandée. Ici, P* = 40 € et Q* = 40 unités.</div>`,
+   q:{q:"Au prix d'équilibre…",o:["quantité offerte = quantité demandée","l'offre est deux fois plus grande","la demande dépasse toujours largement l'offre","l'entreprise ne fait aucune marge"],a:0,e:"C'est la définition de l'équilibre : les deux quantités sont égales."}},
+  {t:"Excédent et pénurie",bonus:true,h:`<ul><li><b>Prix trop haut</b> (au-dessus de P*) : les producteurs veulent vendre beaucoup, les clients achètent peu ➜ <b>excédent</b> (des invendus) ➜ le prix a tendance à <b>baisser</b>.</li>
+  <li><b>Prix trop bas</b> (en dessous de P*) : beaucoup de clients, peu de produits ➜ <b>pénurie</b> (rupture de stock) ➜ le prix a tendance à <b>monter</b>.</li></ul>
+  <div class="memo"><b>Le marché s'ajuste</b><br>Par ces variations, le prix revient vers l'équilibre.</div>`,
+   q:{q:"Un vendeur a beaucoup d'invendus en fin de marché. Son prix était…",o:["au-dessus du prix d'équilibre","en dessous du prix d'équilibre","exactement au prix d'équilibre","fixé par les acheteurs"],a:0,e:"Invendus = excédent d'offre ➜ prix trop élevé."}},
+  {t:"Quand une courbe bouge",bonus:true,h:`<ul><li>Demande ➜ droite : P* ↑ et Q* ↑</li><li>Demande ➜ gauche : P* ↓ et Q* ↓</li><li>Offre ➜ droite : P* ↓ et Q* ↑</li><li>Offre ➜ gauche : P* ↑ et Q* ↓</li></ul>
+  <div class="ex"><b>Exemple</b> — Une sécheresse détruit une partie des récoltes de blé : l'offre va à gauche ➜ le prix du blé monte et on en échange moins.</div>
+  <p>Teste tout ça en direct dans le <b>Labo des courbes</b> !</p>`,
+   q:{q:"L'offre de fraises se déplace vers la droite (super récolte). Le prix d'équilibre…",o:["baisse","augmente","reste identique","double forcément"],a:0,e:"Plus d'offre à chaque prix ➜ le prix d'équilibre baisse et les quantités échangées augmentent."}}
+ ]},
+ {id:'pib',t:'Croissance et PIB',sub:'Mesurer l’activité économique',slides:[
+  {t:"La croissance économique",h:`<div class="def"><b>Définition</b>La croissance économique est l'<b>augmentation</b>, sur une <b>longue période</b>, de la production de <b>biens et de services</b> d'un pays.</div>
+  <p>L'indicateur utilisé pour la mesurer est le <b>taux de croissance du PIB en volume</b> (on dit aussi PIB réel).</p>`,
+   q:{q:"La croissance économique, c'est l'augmentation de…",o:["la production sur une longue période","la population d'un pays en un an","les prix des produits pendant une courte période","le nombre d'entreprises d'une ville"],a:0,e:"Croissance = hausse durable de la production de biens et services."}},
+  {t:"Le PIB",h:`<div class="def"><b>PIB (Produit intérieur brut)</b>Somme des <b>valeurs ajoutées</b> produites par les producteurs sur un territoire en <b>1 an</b>.</div>
+  <div class="formula">Valeur ajoutée = Chiffre d'affaires − Consommations intermédiaires</div>
+  <p>On additionne les <b>valeurs ajoutées</b>, pas les chiffres d'affaires, pour éviter le <b>double compte</b>.</p>
+  <div class="ex"><b>Exemple du pain</b><br>Agriculteur : vend son blé 100 € ➜ VA = 100 €<br>Meunier : achète le blé 100 €, vend la farine 250 € ➜ VA = 150 €<br>Boulanger : achète la farine 250 €, vend le pain 600 € ➜ VA = 350 €<br>Somme des CA = 950 € (le blé est compté 3 fois !) · Somme des VA = <b>600 €</b> ✔</div>`,
+   q:{q:"Pourquoi additionne-t-on les valeurs ajoutées et pas les chiffres d'affaires ?",o:["Pour éviter de compter plusieurs fois la même chose","Parce que les chiffres d'affaires des entreprises restent secrets","Pour obtenir un PIB plus élevé chaque année","Parce que la valeur ajoutée inclut les impôts"],a:0,e:"Additionner les CA reviendrait à compter plusieurs fois les consommations intermédiaires : c'est le double compte."}},
+  {t:"Plusieurs façons de lire le PIB",h:`<ul><li><b>PIB nominal</b> (en valeur) : calculé aux prix de l'année. Il peut augmenter juste parce que les prix montent.</li>
+  <li><b>PIB en volume</b> (réel) : on retire l'effet de la hausse des prix (inflation). C'est lui qui mesure la vraie croissance.</li>
+  <li><b>PIB par habitant</b> : PIB ÷ population. Il donne une idée du niveau de vie moyen.</li></ul>
+  <div class="formula">Taux de variation (%) = (Valeur d'arrivée − Valeur de départ) ÷ Valeur de départ × 100</div>
+  <div class="ex"><b>Exemple</b> — Le PIB en volume passe de 2 000 à 2 030 milliards : (2 030 − 2 000) ÷ 2 000 × 100 = <b>+1,5 %</b> de croissance.</div>`,
+   q:{q:"Pour mesurer la vraie croissance, on utilise le PIB…",o:["en volume (réel)","nominal (en valeur)","de l'année dernière","des entreprises privées"],a:0,e:"Le PIB en volume retire l'effet de la hausse des prix."}},
+  {t:"Croissance : sources et limites",bonus:true,h:`<p><b>Les facteurs de production</b> : le <b>travail</b> (les travailleurs, leurs compétences) et le <b>capital</b> (machines, bâtiments). La croissance vient de leur augmentation… et de la <b>productivité</b> (produire plus avec autant de travail ou de capital), souvent grâce au progrès technique.</p>
+  <p><b>Les limites du PIB</b> :</p><ul><li>il ne compte pas le travail domestique ni le bénévolat ;</li><li>il ne dit rien des inégalités ;</li><li>il ne retire pas les dégâts sur l'environnement (pollution, ressources épuisées).</li></ul>
+  <p>D'où d'autres indicateurs, comme l'<b>IDH</b> (santé, éducation, niveau de vie), et la question : <i>la croissance est-elle durable ?</i></p>`,
+   q:{q:"Lequel de ces éléments n'est PAS compté dans le PIB ?",o:["Le bénévolat dans une association","Le pain vendu par une boulangerie","Une coupe chez le coiffeur","Une voiture produite en France"],a:0,e:"Le bénévolat n'est pas vendu sur un marché : il n'entre pas dans le PIB."}}
+ ]},
+ {id:'methodo',t:"Méthodo : l'introduction",sub:'4 étapes pour bien démarrer',slides:[
+  {t:"Les 4 étapes de l'introduction",h:`<ol style="padding-left:1.2em"><li><b>Phrase d'accroche</b> (souvent interrogative) : on éveille la curiosité.</li>
+  <li><b>Définir les notions</b> du sujet (les mots-clés).</li>
+  <li><b>Reformuler la problématique</b> avec tes mots (sans recopier le sujet).</li>
+  <li><b>Annoncer le plan</b> : 2 parties, chacune avec 2 sous-parties (donc 4 sous-parties).</li></ol>
+  <div class="memo"><b>Moyen mnémo : A-D-R-A</b><br>Accroche · Définitions · Reformulation · Annonce du plan</div>`,
+   q:{q:"Quelle est la 3ᵉ étape de l'introduction ?",o:["Reformuler la problématique","Annoncer le plan","Définir les notions","Écrire la phrase d'accroche"],a:0,e:"Ordre : accroche, définitions, reformulation, annonce du plan."}},
+  {t:"Exemple d'introduction",h:`<p><b>Sujet :</b> Comment mesurer l'activité économique aujourd'hui ?</p>
+  <div class="ex"><b>Accroche</b> — Comment savoir si un pays s'enrichit d'une année sur l'autre ?<br>
+  <b>Définitions</b> — L'activité économique désigne l'ensemble de la production de biens et de services. Le PIB est la somme des valeurs ajoutées produites sur un territoire en un an.<br>
+  <b>Reformulation</b> — Le PIB suffit-il pour rendre compte de toute la richesse produite et du bien-être d'une population ?<br>
+  <b>Annonce du plan</b> — Nous verrons d'abord comment le PIB mesure la production (I), puis quelles sont ses limites et les autres indicateurs (II).</div>
+  <div class="memo"><b>Attention</b><br>Pas de « je » ; on emploie « nous » ou la forme impersonnelle.</div>`,
+   q:{q:"Une bonne reformulation de la problématique…",o:["reprend le sujet avec d'autres mots","recopie le sujet mot pour mot","donne directement la conclusion du devoir entier","raconte une anecdote personnelle"],a:0,e:"Reformuler = dire la même question autrement, avec ses propres mots."}}
+ ]}
+];
+
+/* QCM — la bonne réponse est en position 0 dans les données, puis mélangée à l'affichage. */
+const QUIZ = [
+ {m:'marche',q:"Le marché est le lieu de rencontre…",o:["entre l'offre et la demande","entre deux entreprises rivales","entre l'État et les ménages","entre les salariés et le patron"],e:"Définition du cours : rencontre réelle ou virtuelle entre offre et demande."},
+ {m:'marche',q:"Un marché avec un seul vendeur est…",o:["monopolistique","concurrentiel","virtuel","mondial"],e:"Monopole = un seul vendeur."},
+ {m:'marche',q:"Lequel de ces marchés est physique ?",o:["Le marché aux légumes du samedi","La Bourse de Paris","Un site d'enchères en ligne","Une appli de revente de vêtements"],e:"Il a un lieu réel où l'on se rencontre."},
+ {m:'marche',q:"Sur un marché concurrentiel, il y a…",o:["de nombreux vendeurs","un seul acheteur pour tous","aucun prix affiché","un seul producteur"],e:"Concurrence = beaucoup de vendeurs."},
+ {m:'demande',q:"Selon la loi de la demande, si le prix augmente…",o:["la quantité demandée baisse","la quantité demandée augmente","la quantité offerte baisse","la demande reste stable"],e:"Relation inverse prix / quantité demandée."},
+ {m:'demande',q:"La courbe de demande est…",o:["décroissante","croissante","parfaitement horizontale","verticale"],e:"Elle descend : plus c'est cher, moins on achète."},
+ {m:'demande',q:"Les revenus des ménages augmentent. La demande de restaurants…",o:["augmente : la courbe va à droite","baisse : la courbe va à gauche","glisse le long de la courbe","ne change absolument pas, jamais"],e:"Revenus ↑ ➜ consommation ↑ à chaque prix."},
+ {m:'demande',q:"Beurre et margarine sont des biens…",o:["substituables","complémentaires","intermédiaires","de luxe"],e:"Ils peuvent se remplacer l'un l'autre."},
+ {m:'demande',q:"Une imprimante et ses cartouches sont des biens…",o:["complémentaires","substituables","concurrents directs","publics"],e:"Ils s'utilisent ensemble."},
+ {m:'demande',q:"Le prix du thé augmente fortement. La demande de café…",o:["augmente : courbe vers la droite","baisse : courbe vers la gauche","baisse : on glisse sur la courbe","ne dépend pas du prix du thé"],e:"Thé et café sont substituables : on se reporte sur le café."},
+ {m:'demande',q:"« Toutes choses égales par ailleurs » signifie que…",o:["seul le facteur étudié change","tous les prix sont identiques","toutes les entreprises sont égales","les quantités ne bougent jamais"],e:"On isole l'effet d'une seule variable."},
+ {m:'demande',q:"Une marque devient très à la mode chez les ados. Sa courbe de demande…",o:["se déplace vers la droite","se déplace vers la gauche","reste à la même place","devient croissante"],e:"Les goûts changent ➜ plus de demande à chaque prix."},
+ {m:'demande',q:"Un mouvement le long de la courbe de demande est provoqué par…",o:["une variation du prix du bien","une hausse des revenus","une grande campagne de publicité","un changement de mode"],e:"Seul le prix du bien lui-même fait glisser sur la courbe."},
+ {m:'offre',q:"Selon la loi de l'offre, si le prix augmente…",o:["la quantité offerte augmente","la quantité offerte diminue","la quantité demandée augmente","les coûts diminuent"],e:"Relation positive prix / quantité offerte."},
+ {m:'offre',q:"La courbe d'offre est…",o:["croissante","décroissante","circulaire","toujours plate"],e:"Elle monte : plus c'est cher, plus on veut vendre."},
+ {m:'offre',q:"Un prix de vente élevé…",o:["attire de nouveaux producteurs","fait fuir les producteurs","réduit les bénéfices","n'a strictement aucun effet sur l'offre"],e:"Un prix élevé rend le marché rentable et attractif."},
+ {m:'offre',q:"Le prix de l'électricité explose pour les usines de verre. L'offre de verre…",o:["se déplace vers la gauche","se déplace vers la droite","augmente le long de la courbe","ne bouge pas"],e:"Coûts ↑ ➜ moins d'offre à chaque prix."},
+ {m:'offre',q:"De nombreux nouveaux producteurs arrivent sur le marché des trottinettes. L'offre…",o:["se déplace vers la droite","se déplace vers la gauche","diminue le long de la courbe","devient décroissante"],e:"Plus de vendeurs ➜ plus d'offre à chaque prix."},
+ {m:'cout',q:"Les salaires et les primes font partie du…",o:["coût du travail","coût du capital","chiffre d'affaires","prix de vente"],e:"Coût du travail = rémunérations des salariés."},
+ {m:'cout',q:"L'achat d'un nouveau four par une boulangerie relève du…",o:["coût du capital","coût du travail","bénéfice","consommations intermédiaires"],e:"Dépense liée aux équipements = coût du capital."},
+ {m:'cout',q:"Le tissu utilisé pour coudre un jean est…",o:["une consommation intermédiaire","un coût du capital","un coût du travail","une valeur ajoutée de l'entreprise"],e:"Il est transformé pendant la production."},
+ {m:'cout',q:"La marge se calcule ainsi :",o:["prix de vente − coût de production","coût de production − prix de vente","prix de vente + coût de production","prix de vente × quantité vendue"],e:"Marge = PV − CP."},
+ {m:'cout',q:"Prix de vente 120 €, coût de production 85 €. Marge ?",o:["35 €","205 €","85 €","45 €"],e:"120 − 85 = 35 €."},
+ {m:'cout',q:"Le prix reste identique mais les coûts augmentent. La marge…",o:["diminue","augmente","reste identique","double"],e:"On retire un coût plus grand du même prix."},
+ {m:'cout',q:"Le prix augmente, les coûts restent identiques. La marge…",o:["augmente","diminue","devient négative","reste à zéro"],e:"Même coût retiré d'un prix plus élevé."},
+ {m:'cout',q:"Le prix de vente d'un produit dépend aussi…",o:["de sa qualité et de la tendance","uniquement du coût du travail","seulement du nombre de salariés","de la taille du magasin seulement"],e:"Qualité, goûts, tendance, image de marque jouent aussi."},
+ {m:'equilibre',q:"Le prix d'équilibre se lit…",o:["à l'intersection des deux courbes","au point le plus haut de l'offre","tout au début de la courbe de demande","là où la demande est nulle"],e:"Là où offre = demande."},
+ {m:'equilibre',q:"Si le prix est inférieur au prix d'équilibre, il y a…",o:["une pénurie","un excédent","un équilibre parfait","une baisse de la demande"],e:"Prix bas : beaucoup de clients, peu de produits."},
+ {m:'equilibre',q:"Si le prix est supérieur au prix d'équilibre, il y a…",o:["un excédent","une pénurie","une rupture de stock","une hausse de la demande"],e:"Prix haut : beaucoup d'offre, peu d'acheteurs ➜ invendus."},
+ {m:'equilibre',q:"La demande de ventilateurs bondit pendant une canicule. Le prix d'équilibre…",o:["augmente","baisse","ne change pas","tombe à zéro"],e:"Demande ➜ droite : P* ↑ et Q* ↑."},
+ {m:'pib',q:"Le PIB est la somme…",o:["des valeurs ajoutées","des chiffres d'affaires","des salaires versés","des impôts collectés"],e:"PIB = Σ des valeurs ajoutées sur un territoire en un an."},
+ {m:'pib',q:"La valeur ajoutée se calcule ainsi :",o:["CA − consommations intermédiaires","CA + consommations intermédiaires","Prix de vente − salaires","Coût du travail + coût du capital"],e:"VA = CA − CI."},
+ {m:'pib',q:"Le PIB se mesure sur…",o:["un an","un mois","une semaine","dix ans"],e:"Le PIB est annuel."},
+ {m:'pib',q:"Le PIB en volume…",o:["retire l'effet de la hausse des prix","ajoute l'effet de la hausse des prix","ne compte que les services","divise le PIB par la population"],e:"Il mesure la production réelle, hors inflation."},
+ {m:'pib',q:"Le PIB par habitant s'obtient en…",o:["divisant le PIB par la population","multipliant le PIB par la population","ajoutant la population au PIB","divisant la population par le PIB"],e:"PIB ÷ population = richesse moyenne par personne."},
+ {m:'pib',q:"Le PIB passe de 500 à 510. Taux de variation ?",o:["+2 %","+10 %","+0,2 %","+5 %"],e:"(510 − 500) ÷ 500 × 100 = 2 %."},
+ {m:'pib',q:"Additionner les chiffres d'affaires provoquerait…",o:["un double compte","une sous-estimation","une baisse des prix","une hausse des salaires"],e:"Les consommations intermédiaires seraient comptées plusieurs fois."},
+ {m:'pib',q:"Les deux grands facteurs de production sont…",o:["le travail et le capital","le prix et la quantité","l'offre et la demande","les impôts et les taxes publiques"],e:"Travail + capital."},
+ {m:'methodo',q:"Par quoi commence une introduction ?",o:["Une phrase d'accroche","L'annonce du plan détaillé","La conclusion","Une définition"],e:"On accroche d'abord le lecteur."},
+ {m:'methodo',q:"Combien de sous-parties au total dans un plan classique ?",o:["4","2","3","6"],e:"2 parties × 2 sous-parties = 4."},
+ {m:'methodo',q:"Dans l'introduction, la problématique doit être…",o:["reformulée avec tes mots","recopiée telle quelle","placée à la fin de la copie","remplacée par une citation"],e:"On ne recopie jamais le sujet."}
+];
+
+const CARDS = [
+ ["Marché","Lieu de rencontre, réel ou virtuel, entre l'offre et la demande d'un bien ou d'un service.","Ex : marché aux légumes, la Bourse"],
+ ["Demande","Quantité qu'un agent économique est prêt à acheter à un prix donné, pendant une période donnée.",""],
+ ["Offre","Quantité que les producteurs sont prêts à vendre sur un marché à un prix donné, pendant une période donnée.",""],
+ ["Loi de la demande","Prix ↑ ➜ quantité demandée ↓ (et inversement). La courbe est décroissante.",""],
+ ["Loi de l'offre","Prix ↑ ➜ quantité offerte ↑. Relation positive : la courbe est croissante.",""],
+ ["Mouvement le long de la courbe","Seul le prix du bien change : on glisse sur la même courbe.","Ex : la place de ciné passe de 12 € à 8 €"],
+ ["Déplacement de la courbe","Le prix ne change pas mais un autre facteur change : toute la courbe bouge (droite = hausse, gauche = baisse).","Ex : pub sur les fruits et légumes"],
+ ["Biens substituables","Biens qui peuvent se remplacer l'un l'autre.","Ex : beurre / margarine"],
+ ["Biens complémentaires","Biens consommés ensemble.","Ex : voiture / essence"],
+ ["Toutes choses égales par ailleurs","On suppose que seul le facteur étudié change, tous les autres restent identiques.",""],
+ ["Marché concurrentiel","Marché où de nombreux vendeurs se font concurrence.",""],
+ ["Monopole","Marché où il n'y a qu'un seul vendeur.",""],
+ ["Prix d'équilibre","Prix pour lequel quantité offerte = quantité demandée (intersection des courbes).",""],
+ ["Excédent","Offre > demande : il reste des invendus (prix trop élevé).",""],
+ ["Pénurie","Demande > offre : rupture de stock (prix trop bas).",""],
+ ["Coût de production","Ensemble des dépenses supportées par l'entreprise pour fabriquer un bien ou un service.","Travail + capital + consommations intermédiaires"],
+ ["Coût du travail","Salaires et primes versés aux salariés.",""],
+ ["Coût du capital","Dépenses liées aux équipements (machines, locaux…).",""],
+ ["Consommations intermédiaires","Biens et services détruits ou transformés au cours de la production.","Ex : farine pour le boulanger"],
+ ["Marge","Différence entre le prix de vente et le coût de production.","Marge = PV − CP"],
+ ["Croissance économique","Augmentation, sur une longue période, de la production de biens et services.","Mesurée par le taux de croissance du PIB en volume"],
+ ["PIB","Somme des valeurs ajoutées produites sur un territoire en 1 an.",""],
+ ["Valeur ajoutée","Richesse réellement créée par une entreprise.","VA = CA − CI"],
+ ["Double compte","Erreur qui consiste à compter plusieurs fois la même production en additionnant les chiffres d'affaires.",""],
+ ["PIB en volume (réel)","PIB dont on a retiré l'effet de la hausse des prix.",""],
+ ["PIB par habitant","PIB ÷ population : indicateur du niveau de vie moyen.",""],
+ ["Facteurs de production","Le travail et le capital, utilisés pour produire.",""],
+ ["Productivité","Production obtenue par unité de facteur (par travailleur, par heure…).",""],
+ ["Taux de variation","(Valeur d'arrivée − Valeur de départ) ÷ Valeur de départ × 100","Résultat en %"],
+ ["Introduction (méthodo)","Accroche · Définitions · Reformulation · Annonce du plan","Moyen mnémo : A-D-R-A"]
+];
+
+/* Jeu « Chocs du marché » : c = courbe (D/O), m = mvt | droite | gauche */
+const SHOCKS = [
+ {e:"La place de cinéma passe de 12 € à 8 €. Côté spectateurs…",c:'D',m:'mvt',x:"Seul le prix du bien change : mouvement le long de la courbe de demande."},
+ {e:"Une campagne de pub vante les bienfaits des fruits et légumes.",c:'D',m:'droite',x:"Les goûts évoluent : plus de demande à chaque prix ➜ demande à droite."},
+ {e:"Les revenus des ménages augmentent fortement.",c:'D',m:'droite',x:"Revenus ↑ ➜ consommation ↑ ➜ demande à droite."},
+ {e:"Le prix de l'essence s'envole. Marché des voitures…",c:'D',m:'gauche',x:"Biens complémentaires : essence plus chère ➜ moins de demande de voitures."},
+ {e:"Le prix du beurre double. Marché de la margarine…",c:'D',m:'droite',x:"Substituts : on se reporte sur la margarine ➜ demande à droite."},
+ {e:"Un scandale sanitaire touche une marque de steaks hachés.",c:'D',m:'gauche',x:"Les préférences changent : moins de demande à chaque prix."},
+ {e:"Une série à succès rend le skate très à la mode.",c:'D',m:'droite',x:"Effet de mode : la demande de skates augmente."},
+ {e:"Le chômage augmente, beaucoup de ménages perdent des revenus. Marché des voyages…",c:'D',m:'gauche',x:"Revenus ↓ ➜ demande ↓ ➜ gauche."},
+ {e:"Le prix des consoles baisse fortement. Marché des jeux vidéo…",c:'D',m:'droite',x:"Complémentaires : la console moins chère fait monter la demande de jeux."},
+ {e:"Le prix des baskets d'une marque augmente. Côté acheteurs de ces baskets…",c:'D',m:'mvt',x:"Le prix du bien lui-même change : on glisse le long de la courbe de demande."},
+ {e:"Le prix du cacao (matière première) explose. Marché du chocolat…",c:'O',m:'gauche',x:"Coûts de production ↑ ➜ moins d'offre à chaque prix."},
+ {e:"Un nouveau robot divise par deux le temps de fabrication des vélos.",c:'O',m:'droite',x:"Progrès technique : coûts ↓ ➜ offre à droite."},
+ {e:"Une sécheresse détruit une partie des récoltes de blé.",c:'O',m:'gauche',x:"Moins de production possible ➜ offre à gauche."},
+ {e:"Beaucoup de nouveaux food-trucks s'installent en ville.",c:'O',m:'droite',x:"Plus de producteurs ➜ plus d'offre à chaque prix."},
+ {e:"Les salaires des ouvriers du textile augmentent nettement.",c:'O',m:'gauche',x:"Le coût du travail augmente ➜ offre à gauche."},
+ {e:"Le prix des tomates monte : les maraîchers veulent en vendre davantage.",c:'O',m:'mvt',x:"Le prix du bien change : mouvement le long de la courbe d'offre."},
+ {e:"Une récolte exceptionnelle de fraises au printemps.",c:'O',m:'droite',x:"Plus de production disponible ➜ offre à droite."},
+ {e:"Plusieurs usines de puces électroniques ferment.",c:'O',m:'gauche',x:"Moins de producteurs ➜ offre à gauche."},
+ {e:"Le prix de l'énergie baisse pour les boulangers.",c:'O',m:'droite',x:"Consommations intermédiaires moins chères ➜ coûts ↓ ➜ offre à droite."},
+ {e:"Le prix des abonnements de streaming augmente. Marché du streaming, côté abonnés…",c:'D',m:'mvt',x:"C'est le prix du service lui-même : mouvement le long de la courbe de demande."}
+];
+
+/* Méthodo : sujets du cours */
+const METHODO = [
+ {s:"La croissance économique est-elle durable ?",
+  acc:["Peut-on produire toujours plus sur une planète aux ressources limitées ?","La croissance économique est l'augmentation de la production.","Dans ce devoir, je vais parler de la croissance économique et de ses aspects.","La croissance est-elle durable ? C'est le sujet."],
+  ref:["Il s'agit de se demander si l'augmentation de la production peut se poursuivre sans abîmer l'environnement.","La croissance économique est-elle durable ?","La croissance, c'est bien ou c'est mal ? Chacun a son avis, et le mien est très clair sur la question.","Il faut parler du PIB et du chômage en France."],
+  plan:["I. Les sources de la croissance — II. Ses effets négatifs sur l'environnement","I. Introduction — II. Conclusion","I. Le PIB — II. Le PIB — III. Le PIB","I. Mon avis personnel sur la croissance — II. L'avis de mes amis et de ma famille"]},
+ {s:"Comment mesurer l'activité économique aujourd'hui ?",
+  acc:["Comment savoir si un pays s'enrichit d'une année sur l'autre ?","Le PIB est la somme des valeurs ajoutées.","On va voir dans ce devoir comment on mesure l'économie en général.","Comment mesurer l'activité économique aujourd'hui ?"],
+  ref:["Le PIB suffit-il à rendre compte de toute la richesse produite ?","Comment mesurer l'activité économique aujourd'hui ?","Le PIB est-il le seul chiffre de l'INSEE ?","L'économie se porte-t-elle bien ou mal cette année, selon les journaux ?"],
+  plan:["I. Le PIB, un indicateur de la production — II. Ses limites et d'autres indicateurs","I. Le PIB — II. La conclusion","I. Les prix — II. Les salaires — III. Les impôts — IV. Les taxes et le budget de l'État","I. Ce que je sais — II. Ce que je ne sais pas"]},
+ {s:"Comment se forment les prix sur un marché ?",
+  acc:["Pourquoi les fraises sont-elles moins chères en juin qu'en janvier ?","Le marché est un lieu de rencontre entre offre et demande.","Je vais expliquer comment les prix sont fixés par les vendeurs sur les marchés de France.","Comment se forment les prix sur un marché ?"],
+  ref:["Il s'agit de comprendre comment la rencontre entre acheteurs et vendeurs fixe un prix.","Comment se forment les prix sur un marché ?","Les prix sont-ils trop élevés en France ?","Faut-il supprimer les marchés et laisser l'État fixer lui-même tous les prix des produits ?"],
+  plan:["I. Les comportements des demandeurs et des offreurs — II. La rencontre de l'offre et de la demande","I. L'offre — II. L'offre — III. L'offre","I. Introduction — II. Développement","I. Les marchés que j'aime bien fréquenter le week-end — II. Les marchés que je n'aime pas du tout fréquenter"]}
+];
+const INTRO_STEPS = ["Phrase d'accroche","Définir les notions","Reformuler la problématique","Annoncer le plan"];
+
+const BADGES = [
+ {id:'first',t:'Premier pas',d:'Termine ta première activité'},
+ {id:'course',t:'Tout lu !',d:'Termine tous les chapitres du cours'},
+ {id:'perfect',t:'Sans faute',d:'100 % à un quiz de 10 questions'},
+ {id:'combo',t:'En feu',d:'Combo de 8 bonnes réponses'},
+ {id:'cards',t:'Mémoire d’éléphant',d:'Marque 20 cartes « Je sais »'},
+ {id:'lab',t:'Savant·e fou·folle',d:'Bouge tous les curseurs du labo'},
+ {id:'shock',t:'Sismographe',d:'15 bonnes réponses aux Chocs du marché'},
+ {id:'merchant',t:'Roi·Reine du marché',d:'Score de 80 ou plus au Stand'},
+ {id:'calc',t:'Calculette humaine',d:'10 calculs réussis'},
+ {id:'methodo',t:'Plume d’or',d:'Méthodo : intro parfaite'},
+ {id:'boss',t:'Boss vaincu',d:'Réussis le défi final'},
+ {id:'streak',t:'Régularité',d:'Révise 3 jours de suite'}
+];
+</script>
+<script>{
+/* ================= UTILITAIRES ================= */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const fmt = (n, d = 0) => Number(n).toLocaleString('fr-FR', {minimumFractionDigits: d, maximumFractionDigits: d});
+const icon = (id, st = '') => `<svg ${st}><use href="#${id}"/></svg>`;
+const KEYS = ['A', 'B', 'C', 'D', 'E'];
+
+/* ================= ÉTAT & SAUVEGARDE ================= */
+const DEF = {name:'', xp:0, chap:{}, quizMod:{}, known:{}, badges:[], days:[], stats:{calc:0, shock:0, merchant:0, quizzes:0, labMoved:[]}, sound:true};
+let S;
+try { S = Object.assign(structuredClone(DEF), JSON.parse(localStorage.getItem('marcheMalin') || '{}')); S.stats = Object.assign(structuredClone(DEF.stats), S.stats || {}); }
+catch (e) { S = structuredClone(DEF); }
+const save = () => { try { localStorage.setItem('marcheMalin', JSON.stringify(S)); } catch (e) {} };
+
+/* série de jours */
+(function () {
+  const d = new Date(); const today = d.toISOString().slice(0, 10);
+  if (!S.days.includes(today)) S.days.push(today);
+  S.days = S.days.slice(-60); save();
+})();
+function streak() {
+  const set = new Set(S.days); let n = 0; const d = new Date();
+  while (set.has(d.toISOString().slice(0, 10))) { n++; d.setDate(d.getDate() - 1); }
+  return Math.max(n, 1);
+}
+
+/* niveaux */
+const LEVELS = ['Apprenti·e', 'Curieux·se', 'Marchand·e', 'Analyste', 'Économiste', 'Expert·e', 'Ministre de l’Éco', 'Prix Nobel'];
+function levelInfo(xp) {
+  let lvl = 1, need = 100, base = 0;
+  while (xp >= base + need) { base += need; lvl++; need = 100 + 60 * (lvl - 1); }
+  return {lvl, name: LEVELS[Math.min(lvl - 1, LEVELS.length - 1)], pct: Math.round((xp - base) / need * 100), left: base + need - xp};
+}
+
+/* ================= SON ================= */
+let AC = null;
+function tone(seq) {
+  if (!S.sound) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    let t = AC.currentTime;
+    seq.forEach(([f, d, type]) => {
+      const o = AC.createOscillator(), g = AC.createGain();
+      o.type = type || 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.18, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+      o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d + 0.02); t += d * 0.75;
+    });
+  } catch (e) {}
+}
+const sfx = {
+  ok: () => tone([[660, .12], [990, .18]]),
+  ko: () => tone([[220, .22, 'sawtooth'], [180, .25, 'sawtooth']]),
+  win: () => tone([[523, .12], [659, .12], [784, .12], [1046, .3]]),
+  tick: () => tone([[880, .05, 'square']]),
+  flip: () => tone([[500, .06]])
+};
+function paintSound() { $('#soundBtn').innerHTML = icon(S.sound ? 'i-sound' : 'i-mute'); $('#soundBtn').setAttribute('aria-label', S.sound ? 'Couper le son' : 'Activer le son'); }
+$('#soundBtn').addEventListener('click', () => { S.sound = !S.sound; save(); paintSound(); sfx.ok(); });
+
+/* ================= FEEDBACK ================= */
+let toastT;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2600); }
+function addXP(n, el) {
+  const before = levelInfo(S.xp).lvl;
+  S.xp += n; save(); paintHeader();
+  if (el && el.getBoundingClientRect) {
+    const r = el.getBoundingClientRect(); const f = document.createElement('div');
+    f.className = 'xpfly'; f.textContent = '+' + n + ' XP';
+    f.style.left = (r.left + r.width / 2 - 30) + 'px'; f.style.top = (r.top - 10) + 'px';
+    document.body.appendChild(f); setTimeout(() => f.remove(), 1000);
+  }
+  const L = levelInfo(S.xp);
+  if (L.lvl > before) { setTimeout(() => { toast('Niveau ' + L.lvl + ' : ' + L.name + ' !'); confetti(); sfx.win(); }, 300); }
+  if (!S.badges.includes('first')) award('first');
+}
+function award(id) {
+  if (S.badges.includes(id)) return;
+  S.badges.push(id); save();
+  const b = BADGES.find(x => x.id === id);
+  setTimeout(() => { toast('Badge débloqué : ' + b.t); confetti(); sfx.win(); }, 500);
+}
+/* confettis */
+const cv = $('#confetti'), cx = cv.getContext('2d'); let parts = [], raf = null;
+function confetti(n = 120) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  cv.width = innerWidth; cv.height = innerHeight;
+  const cols = ['#ff5a3c', '#ffd23f', '#4a63ff', '#11c08a', '#ff8ad8'];
+  for (let i = 0; i < n; i++) parts.push({x: innerWidth / 2 + rnd(-60, 60), y: innerHeight / 3, vx: (Math.random() - .5) * 14, vy: Math.random() * -12 - 4, s: rnd(6, 11), c: cols[i % 5], r: Math.random() * 6, vr: (Math.random() - .5) * .3, life: 0});
+  if (!raf) loop();
+}
+function loop() {
+  cx.clearRect(0, 0, cv.width, cv.height);
+  parts.forEach(p => { p.vy += .35; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life++; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.fillRect(-p.s / 2, -p.s / 3, p.s, p.s * .6); cx.restore(); });
+  parts = parts.filter(p => p.y < cv.height + 40 && p.life < 220);
+  raf = parts.length ? requestAnimationFrame(loop) : (cx.clearRect(0, 0, cv.width, cv.height), null);
+}
+
+/* ================= QCM GÉNÉRIQUE ================= */
+/* item : {q, o:[bonne en 0, ...], e} ; rend des options mélangées. */
+function renderQCM(box, item, onDone, opts = {}) {
+  const order = shuffle(item.o.map((t, i) => ({t, ok: i === 0})));
+  box.innerHTML = `${opts.head || ''}<div class="qq">${esc(item.q)}</div>
+   <div class="opts">${order.map((o, i) => `<button class="opt" data-i="${i}"><span class="k">${KEYS[i]}</span><span>${esc(o.t)}</span></button>`).join('')}</div><div class="fbz"></div>`;
+  let answered = false;
+  const pick = i => {
+    if (answered) return; answered = true;
+    const btns = box.querySelectorAll('.opt'); const ok = i >= 0 && order[i].ok;
+    btns.forEach((b, j) => { b.disabled = true; if (order[j].ok) b.classList.add('good'); });
+    if (!ok && i >= 0) btns[i].classList.add('bad');
+    (ok ? sfx.ok : sfx.ko)();
+    if (!opts.noFeedback) box.querySelector('.fbz').innerHTML = `<div class="fb ${ok ? 'good' : 'bad'}"><b>${ok ? pickOne(['Bien joué !', 'Exact !', 'Parfait !', 'Bravo !']) : pickOne(['Pas tout à fait…', 'Raté, mais on apprend !', 'Presque !'])}</b> ${esc(item.e || '')}</div>`;
+    document.removeEventListener('keydown', kh);
+    onDone(ok, i >= 0 ? btns[i] : box);
+  };
+  const kh = e => { const k = e.key.toUpperCase(); const n = KEYS.indexOf(k) > -1 ? KEYS.indexOf(k) : ('1234'.indexOf(e.key)); if (n > -1 && n < order.length && box.isConnected && box.offsetParent) pick(n); };
+  document.addEventListener('keydown', kh);
+  box.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => pick(+b.dataset.i)));
+  return {cancel: () => document.removeEventListener('keydown', kh), pick};
+}
+const pickOne = a => a[Math.floor(Math.random() * a.length)];
+
+/* ================= ROUTEUR ================= */
+const VIEWS = ['accueil', 'cours', 'labo', 'quiz', 'cartes', 'jeux', 'chocs', 'stand', 'calculs', 'methodo', 'defi', 'fiche'];
+const NAVOF = {chocs: 'jeux', stand: 'jeux', calculs: 'jeux', methodo: 'jeux', defi: 'jeux'};
+const INIT = {};
+let current = null, cleanup = null;
+function route() {
+  let v = location.hash.slice(1); if (!VIEWS.includes(v)) v = 'accueil';
+  if (cleanup) { cleanup(); cleanup = null; }
+  $$('.view').forEach(x => x.classList.toggle('on', x.id === 'v-' + v));
+  $$('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === (NAVOF[v] || v)));
+  current = v; window.scrollTo(0, 0);
+  if (INIT[v]) INIT[v]();
+}
+addEventListener('hashchange', route);
+const go = v => { if (location.hash === '#' + v) route(); else location.hash = v; };
+
+/* ================= ACCUEIL ================= */
+const ACTS = [
+ {v:'cours', ic:'i-book', c:'c1', t:'Le cours interactif', d:'7 chapitres en cartes, avec une question flash à chaque étape.'},
+ {v:'labo', ic:'i-lab', c:'c2', t:'Le labo des courbes', d:'Fais bouger l’offre et la demande et observe le prix.', tag:'Incontournable'},
+ {v:'stand', ic:'i-store', c:'c3', t:'Tiens ton stand', d:'Trouve le bon prix pour tout vendre, sans pénurie ni invendus.'},
+ {v:'chocs', ic:'i-bolt', c:'c5', t:'Chocs du marché', d:'Quelle courbe bouge ? Dans quel sens ? À toi de trancher.'},
+ {v:'quiz', ic:'i-quiz', c:'c4', t:'Quiz chrono', d:'41 questions, des combos et des explications.'},
+ {v:'cartes', ic:'i-cards', c:'c6', t:'Flashcards', d:'30 définitions à retourner jusqu’à les connaître par cœur.'},
+ {v:'calculs', ic:'i-calc', c:'c2', t:'La caisse', d:'Marge, valeur ajoutée, PIB, taux de variation : calcule !'},
+ {v:'methodo', ic:'i-pen', c:'c1', t:'Atelier méthodo', d:'Construis une introduction parfaite en 4 étapes.'},
+ {v:'defi', ic:'i-crown', c:'c3', t:'Défi final', d:'Affronte le Boss Inflato : 12 coups pour le vaincre.', tag:'Boss'},
+ {v:'fiche', ic:'i-print', c:'c4', t:'Fiche de révision', d:'Tout le chapitre résumé, à imprimer.'}
+];
+function chapProgress(id) {
+  const ch = CHAPTERS.find(c => c.id === id); const read = (S.chap[id] || 0) / ch.slides.length;
+  const q = S.quizMod[id]; const acc = q && q.n ? q.ok / q.n : 0;
+  return Math.round((read * .5 + acc * .5) * 100);
+}
+function paintHeader() { $('#hxp').textContent = fmt(S.xp); $('#hstreak').textContent = streak(); }
+INIT.accueil = () => {
+  const L = levelInfo(S.xp);
+  $('#hello').textContent = S.name ? 'Salut ' + S.name + ' !' : 'Bienvenue au marché !';
+  $('#nameForm').style.display = S.name ? 'none' : '';
+  const next = CHAPTERS.find(c => (S.chap[c.id] || 0) < c.slides.length);
+  $('#contBtn').innerHTML = (next ? (Object.keys(S.chap).length ? 'Continuer : ' + next.t : 'Commencer le cours') : 'Tester mes connaissances') + ' ' + icon('i-arrowR');
+  $('#contBtn').onclick = e => { e.preventDefault(); if (next) { openChapter = next.id; go('cours'); } else go('quiz'); };
+  $('#stats').innerHTML = `<div class="stat"><b>Niv. ${L.lvl}</b><span>${esc(L.name)}</span><div class="lvlbar"><i style="width:${L.pct}%"></i></div></div>
+   <div class="stat"><b>${fmt(S.xp)}</b><span>XP · encore ${fmt(L.left)} pour monter</span></div>
+   <div class="stat"><b>${streak()} j</b><span>Série de révision</span></div>
+   <div class="stat"><b>${S.badges.length}/${BADGES.length}</b><span>Badges gagnés</span></div>`;
+  $('#stalls').innerHTML = ACTS.map(a => `<a class="stall" href="#${a.v}">${a.tag ? `<span class="tag">${a.tag}</span>` : ''}<span class="ic ${a.c}">${icon(a.ic)}</span><h3>${a.t}</h3><p>${a.d}</p></a>`).join('');
+  $('#mastery').innerHTML = CHAPTERS.map((c, i) => { const p = chapProgress(c.id); return `<a class="stall" href="#cours" data-ch="${c.id}"><h3>${i + 1}. ${esc(c.t)}</h3><p>${p >= 80 ? 'Maîtrisé, bravo !' : p >= 40 ? 'En bonne voie' : p > 0 ? 'Commencé' : 'À découvrir'} · ${p} %</p><div class="mini"><i style="width:${p}%"></i></div></a>`; }).join('');
+  $$('#mastery [data-ch]').forEach(a => a.addEventListener('click', () => { openChapter = a.dataset.ch; }));
+  $('#badgeCount').textContent = S.badges.length + ' sur ' + BADGES.length + ' débloqués';
+  $('#badges').innerHTML = BADGES.map(b => `<div class="badge ${S.badges.includes(b.id) ? '' : 'lock'}"><svg><use href="#i-badge"/></svg><b>${esc(b.t)}</b><small>${esc(b.d)}</small></div>`).join('');
+};
+$('#nameForm').addEventListener('submit', e => { e.preventDefault(); const n = $('#nameIn').value.trim(); if (!n) return; S.name = n; save(); sfx.win(); INIT.accueil(); toast('Enchanté·e ' + n + ' !'); });
+
+/* ================= COURS ================= */
+let openChapter = null, slideIdx = 0;
+const fillFig = h => h.replace(/\{\{(\w+)\}\}/g, (m, k) => FIG[k] || '');
+INIT.cours = () => { if (openChapter) { const id = openChapter; openChapter = null; slideIdx = Math.min(S.chap[id] || 0, CHAPTERS.find(c => c.id === id).slides.length - 1); renderSlide(id); } else renderChapList(); };
+function renderChapList() {
+  $('#coursBox').innerHTML = `<div class="vhead"><div><h2>Le cours, chapitre par chapitre</h2><p class="muted">Chaque chapitre se lit en cartes. Réponds à la question flash pour valider l'étape.</p></div></div>
+  <div class="chaps">${CHAPTERS.map((c, i) => { const r = S.chap[c.id] || 0, done = r >= c.slides.length; return `<button class="chap ${done ? 'done' : ''}" data-id="${c.id}"><span class="num">${done ? '✓' : i + 1}</span><span><b>${esc(c.t)}${c.bonus ? '<span class="bonus">bonus</span>' : ''}</b><small>${esc(c.sub)} · ${r}/${c.slides.length} étapes</small></span></button>`; }).join('')}</div>
+  <p class="muted" style="margin-top:18px;font-size:14px">Les parties marquées <span class="bonus">bonus</span> vont un peu plus loin que les notes de cours, pour préparer la suite du programme.</p>`;
+  $$('#coursBox .chap').forEach(b => b.addEventListener('click', () => { const id = b.dataset.id; const ch = CHAPTERS.find(c => c.id === id); slideIdx = (S.chap[id] || 0) >= ch.slides.length ? 0 : (S.chap[id] || 0); renderSlide(id); }));
+}
+function renderSlide(id) {
+  const ch = CHAPTERS.find(c => c.id === id), n = ch.slides.length, sl = ch.slides[slideIdx];
+  const passed = (S.chap[id] || 0) > slideIdx;
+  $('#coursBox').innerHTML = `<div class="reader"><a class="back" href="#cours" id="backList">${icon('i-left', 'width="18" height="18"')} Tous les chapitres</a>
+   <div class="muted" style="font-weight:800;font-size:14px">${esc(ch.t)} · étape ${slideIdx + 1} sur ${n}</div>
+   <div class="steps">${ch.slides.map((s, i) => `<i class="${i <= slideIdx ? 'on' : ''}"></i>`).join('')}</div>
+   <article class="card"><h2>${esc(sl.t)}${sl.bonus ? '<span class="bonus">bonus</span>' : ''}</h2>${fillFig(sl.h)}
+    <div class="check"><h3>Question flash</h3><div id="slQ"></div></div></article>
+   <div class="nav2"><button class="btn ghost" id="prevSl" ${slideIdx === 0 ? 'disabled' : ''}>${icon('i-arrowL')} Précédent</button>
+   <button class="btn tom" id="nextSl" ${passed ? '' : 'disabled'}>${slideIdx === n - 1 ? 'Terminer le chapitre' : 'Suivant'} ${icon('i-arrowR')}</button></div></div>`;
+  $('#backList').addEventListener('click', e => { e.preventDefault(); renderChapList(); window.scrollTo(0, 0); });
+  const qbox = $('#slQ');
+  const h = renderQCM(qbox, {q: sl.q.q, o: sl.q.o, e: sl.q.e}, (ok, el) => {
+    if (ok) { if (!passed) addXP(10, el); }
+    S.chap[id] = Math.max(S.chap[id] || 0, slideIdx + 1); save();
+    $('#nextSl').disabled = false;
+  });
+  cleanup = h.cancel;
+  $('#prevSl').addEventListener('click', () => { slideIdx--; renderSlide(id); window.scrollTo(0, 0); });
+  $('#nextSl').addEventListener('click', () => {
+    if (slideIdx < n - 1) { slideIdx++; renderSlide(id); window.scrollTo(0, 0); }
+    else {
+      addXP(25, $('#nextSl')); confetti(); sfx.win(); toast('Chapitre « ' + ch.t + ' » terminé !');
+      if (CHAPTERS.every(c => (S.chap[c.id] || 0) >= c.slides.length)) award('course');
+      renderChapList(); window.scrollTo(0, 0);
+    }
+  });
+}
+
+/* ================= LABO ================= */
+const LAB = [
+ {k:'rev', who:'d', t:'Revenus des ménages', eff:{D:+1}},
+ {k:'mode', who:'d', t:'Goûts, mode, publicité', eff:{D:+1}},
+ {k:'subst', who:'d', t:'Prix d’un bien substituable', eff:{D:+1}},
+ {k:'compl', who:'d', t:'Prix d’un bien complémentaire', eff:{D:-1}},
+ {k:'cost', who:'o', t:'Coûts de production', eff:{O:-1}},
+ {k:'prod', who:'o', t:'Nombre de producteurs', eff:{O:+1}},
+ {k:'tech', who:'o', t:'Progrès technique', eff:{O:+1}}
+];
+const LV = {}; LAB.forEach(f => LV[f.k] = 0); let labPrice = null, labLast = null;
+const lvLbl = v => ['forte baisse', 'baisse', 'normal', 'hausse', 'forte hausse'][v + 2];
+INIT.labo = () => {
+  $('#labCtl').innerHTML = LAB.map(f => `<div class="slider"><label for="s-${f.k}"><span style="color:var(--ink)"><span class="who ${f.who}">${f.who === 'd' ? 'Demande' : 'Offre'}</span>${esc(f.t)}</span><span id="l-${f.k}">${lvLbl(LV[f.k])}</span></label><input type="range" id="s-${f.k}" min="-2" max="2" step="1" value="${LV[f.k]}"></div>`).join('') +
+   `<div class="slider" style="border-color:var(--sun)"><label for="s-price"><span style="color:var(--ink)">${icon('i-slide', 'width="16" height="16" style="vertical-align:-3px"')} Prix affiché sur le marché</span><span id="l-price">au prix d'équilibre</span></label><input type="range" id="s-price" min="5" max="95" step="1" value="50"></div>
+   <div class="row"><button class="btn ghost" id="labReset">Tout remettre à zéro</button><button class="btn ghost" id="labEq">Revenir à l'équilibre</button></div>`;
+  LAB.forEach(f => $('#s-' + f.k).addEventListener('input', e => { LV[f.k] = +e.target.value; labLast = f; labPrice = null; $('#s-price').value = Math.round(calcEq().P); $('#l-' + f.k).textContent = lvLbl(LV[f.k]); if (!S.stats.labMoved.includes(f.k)) { S.stats.labMoved.push(f.k); save(); if (S.stats.labMoved.length >= LAB.length) award('lab'); } drawLab(); }));
+  $('#s-price').addEventListener('input', e => { labPrice = +e.target.value; drawLab(); });
+  $('#labReset').addEventListener('click', () => { LAB.forEach(f => { LV[f.k] = 0; $('#s-' + f.k).value = 0; $('#l-' + f.k).textContent = lvLbl(0); }); labLast = null; labPrice = null; $('#s-price').value = 50; drawLab(); });
+  $('#labEq').addEventListener('click', () => { labPrice = null; $('#s-price').value = Math.round(calcEq().P); drawLab(); });
+  drawLab();
+};
+function shifts() { let d = 0, o = 0; LAB.forEach(f => { if (f.eff.D) d += f.eff.D * LV[f.k]; if (f.eff.O) o += f.eff.O * LV[f.k]; }); return {d, o}; }
+/* Demande : P = 90 + 8d − 0,8Q ; Offre : P = 10 − 8o + 0,8Q */
+function calcEq() { const {d, o} = shifts(); const aD = 90 + 8 * d, aS = 10 - 8 * o; const Q = (aD - aS) / 1.6; return {Q, P: aS + .8 * Q, aD, aS}; }
+function drawLab() {
+  const W = 420, H = 320, x0 = 46, y0 = 276, xs = 3.5, ys = 2.55; // Q 0-100 → px, P 0-100 → px
+  const X = q => x0 + q * xs, Y = p => y0 - p * ys;
+  const {Q, P, aD, aS} = calcEq();
+  function clipLine(a, s, col, w, dash) { // segment visible pour P dans [0,100], Q dans [0,100]
+    let qa = 0, qb = 100; const qp0 = (0 - a) / s, qp100 = (100 - a) / s; const lo = Math.min(qp0, qp100), hi = Math.max(qp0, qp100); qa = Math.max(qa, lo); qb = Math.min(qb, hi);
+    if (qa >= qb) return '';
+    return `<line x1="${X(qa)}" y1="${Y(a + s * qa)}" x2="${X(qb)}" y2="${Y(a + s * qb)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" ${dash ? 'stroke-dasharray="6 7" opacity=".45"' : ''}/>`;
+  }
+  let g = `<g font-family="Nunito Sans,sans-serif" font-weight="800" font-size="12" fill="#f4f1ea">`;
+  for (let i = 1; i <= 4; i++) g += `<line x1="${x0}" x2="${X(100)}" y1="${Y(i * 20)}" y2="${Y(i * 20)}" stroke="#f4f1ea" opacity=".07"/>`;
+  g += `<path d="M${x0} ${Y(100) - 8}V${y0}H${X(100) + 8}" fill="none" stroke="#f4f1ea" stroke-width="2.5"/>`;
+  g += `<text x="${x0 + 6}" y="${Y(100) - 2}">Prix (€)</text><text x="${X(100) - 52}" y="${y0 + 26}">Quantité</text>`;
+  const sh = shifts();
+  if (sh.d) g += clipLine(90, -.8, '#ff8a6e', 3, true);
+  if (sh.o) g += clipLine(10, .8, '#9fb0ff', 3, true);
+  g += clipLine(aD, -.8, '#ff8a6e', 5) + clipLine(aS, .8, '#9fb0ff', 5);
+  /* prix affiché */
+  let state = 'Équilibre', expl = '';
+  if (labPrice !== null && Math.abs(labPrice - P) > .6) {
+    const qd = Math.max(0, (aD - labPrice) / .8), qs = Math.max(0, (labPrice - aS) / .8);
+    const a = Math.min(qd, qs), b = Math.max(qd, qs);
+    g += `<line x1="${x0}" x2="${X(100)}" y1="${Y(labPrice)}" y2="${Y(labPrice)}" stroke="#ffd23f" stroke-width="2" stroke-dasharray="5 5"/>`;
+    g += `<line x1="${X(Math.min(a, 100))}" x2="${X(Math.min(b, 100))}" y1="${Y(labPrice)}" y2="${Y(labPrice)}" stroke="${labPrice > P ? '#9fb0ff' : '#ff8a6e'}" stroke-width="9" stroke-linecap="round" opacity=".85"/>`;
+    const lx = Math.min(X(Math.min((a + b) / 2, 100)), W - 70);
+    g += `<text x="${lx}" y="${Y(labPrice) + (labPrice > P ? -12 : 22)}" text-anchor="middle" fill="#ffd23f">${labPrice > P ? 'excédent' : 'pénurie'} ${fmt(b - a)}</text>`;
+    state = labPrice > P ? 'Excédent' : 'Pénurie';
+    expl = labPrice > P ? `À ${labPrice} €, les producteurs offrent ${fmt(qs)} unités mais les clients n'en demandent que ${fmt(qd)} : il y a des invendus. Le prix va avoir tendance à baisser vers ${fmt(P)} €.` : `À ${labPrice} €, les clients demandent ${fmt(qd)} unités mais les producteurs n'en offrent que ${fmt(qs)} : c'est la pénurie. Le prix va avoir tendance à monter vers ${fmt(P)} €.`;
+    $('#l-price').textContent = labPrice + ' €';
+  } else { $('#l-price').textContent = "au prix d'équilibre"; }
+  /* équilibre */
+  if (Q > 0 && Q < 100 && P > 0 && P < 100) {
+    g += `<path d="M${x0} ${Y(P)}H${X(Q)}V${y0}" fill="none" stroke="#ffd23f" stroke-dasharray="4 5" opacity=".8"/>`;
+    g += `<circle cx="${X(Q)}" cy="${Y(P)}" r="9" fill="#ffd23f" stroke="#3a2a00" stroke-width="2.5"><animate attributeName="r" values="9;11;9" dur="1.6s" repeatCount="indefinite"/></circle>`;
+    g += `<text x="${x0 - 6}" y="${Y(P) + 4}" text-anchor="end" fill="#ffd23f">${fmt(P)}</text><text x="${X(Q)}" y="${y0 + 16}" text-anchor="middle" fill="#ffd23f">${fmt(Q)}</text>`;
+  }
+  const dEnd = Math.min(100, (aD - 4) / .8), oEnd = Math.min(100, (96 - aS) / .8);
+  g += `<text x="${X(dEnd) + 6}" y="${Y(aD - .8 * dEnd) - 6}" fill="#ff8a6e" font-size="15">D</text><text x="${X(oEnd) + 6}" y="${Y(aS + .8 * oEnd) + 4}" fill="#9fb0ff" font-size="15">O</text>`;
+  g += '</g>';
+  $('#labSvg').innerHTML = g;
+  $('#rP').textContent = fmt(P) + ' €'; $('#rQ').textContent = fmt(Q); $('#rS').textContent = state;
+  if (!expl) {
+    if (!labLast) expl = sh.d || sh.o ? 'Les pointillés montrent la position de départ des courbes.' : 'Commence par bouger un curseur. Le point jaune, c’est l’équilibre.';
+    else {
+      const v = LV[labLast.k], curve = labLast.who === 'd' ? 'demande' : 'offre';
+      if (v === 0) expl = `${labLast.t} : retour à la normale.`;
+      else {
+        const dir = (labLast.eff.D || labLast.eff.O) * Math.sign(v) > 0 ? 'droite' : 'gauche';
+        expl = `${labLast.t} en ${v > 0 ? 'hausse' : 'baisse'} ➜ la courbe de <b>${curve}</b> se déplace vers la <b>${dir}</b>. Résultat : le prix d'équilibre est de ${fmt(P)} € et la quantité échangée de ${fmt(Q)}.`;
+      }
+    }
+  }
+  $('#labExplain').innerHTML = expl;
+}
+
+/* ================= QUIZ ================= */
+let QZ = null;
+INIT.quiz = () => quizSetup();
+function quizSetup() {
+  const sel = new Set(CHAPTERS.map(c => c.id)); let count = 10, mode = 'zen';
+  const box = $('#quizBox');
+  const paint = () => {
+    const avail = QUIZ.filter(q => sel.has(q.m)).length;
+    box.innerHTML = `<div class="vhead"><div><h2>Quiz</h2><p class="muted">Choisis tes chapitres, le nombre de questions et ton mode de jeu.</p></div></div>
+    <div class="card"><div class="lbl">Chapitres</div><div class="pick" id="pkM">${CHAPTERS.map(c => `<button class="pill ${sel.has(c.id) ? 'on' : ''}" data-m="${c.id}">${esc(c.t)}</button>`).join('')}</div>
+    <div class="lbl">Nombre de questions</div><div class="pick" id="pkN">${[10, 20, 30].map(n => `<button class="pill ${count === n ? 'on' : ''}" data-n="${n}">${n}</button>`).join('')}</div>
+    <div class="lbl">Mode</div><div class="pick" id="pkMo"><button class="pill ${mode === 'zen' ? 'on' : ''}" data-mo="zen">Entraînement (sans chrono)</button><button class="pill ${mode === 'chrono' ? 'on' : ''}" data-mo="chrono">Chrono (15 s par question)</button></div>
+    <p class="muted" style="font-size:14px">${avail} questions disponibles avec cette sélection.</p>
+    <button class="btn tom" id="qGo" ${avail ? '' : 'disabled'}>C'est parti ${icon('i-arrowR')}</button></div>`;
+    $$('#pkM .pill').forEach(b => b.onclick = () => { const m = b.dataset.m; sel.has(m) ? sel.delete(m) : sel.add(m); paint(); });
+    $$('#pkN .pill').forEach(b => b.onclick = () => { count = +b.dataset.n; paint(); });
+    $$('#pkMo .pill').forEach(b => b.onclick = () => { mode = b.dataset.mo; paint(); });
+    $('#qGo').onclick = () => { const pool = shuffle(QUIZ.filter(q => sel.has(q.m))); QZ = {qs: pool.slice(0, Math.min(count, pool.length)), i: 0, ok: 0, combo: 0, best: 0, mode, wrong: []}; quizQ(); };
+  };
+  paint();
+}
+let qTimer = null;
+function quizQ() {
+  clearInterval(qTimer);
+  const box = $('#quizBox'), q = QZ.qs[QZ.i], n = QZ.qs.length;
+  const head = `<div class="qtop"><b>${QZ.i + 1}/${n}</b><div class="qbar"><i style="width:${QZ.i / n * 100}%"></i></div>${QZ.combo >= 2 ? `<span class="combo">combo ×${QZ.combo}</span>` : ''}${QZ.mode === 'chrono' ? '<span class="timer" id="qT">15 s</span>' : ''}</div>`;
+  box.innerHTML = `<div class="card" id="qCard"></div><div class="nav2"><button class="btn ghost" id="qQuit">Arrêter</button><button class="btn tom" id="qNext" style="visibility:hidden">${QZ.i === n - 1 ? 'Voir mon score' : 'Question suivante'} ${icon('i-arrowR')}</button></div>`;
+  const h = renderQCM($('#qCard'), q, (ok, el) => {
+    clearInterval(qTimer);
+    const chId = q.m; S.quizMod[chId] = S.quizMod[chId] || {ok: 0, n: 0}; S.quizMod[chId].n++;
+    if (ok) { QZ.ok++; QZ.combo++; QZ.best = Math.max(QZ.best, QZ.combo); S.quizMod[chId].ok++; addXP(10 + Math.min(QZ.combo - 1, 5) * 2, el); if (QZ.combo >= 8) award('combo'); }
+    else { QZ.combo = 0; QZ.wrong.push(q); }
+    save(); $('#qNext').style.visibility = 'visible'; $('#qNext').focus();
+  }, {head});
+  cleanup = () => { h.cancel(); clearInterval(qTimer); };
+  $('#qQuit').onclick = () => { cleanup(); quizSetup(); };
+  $('#qNext').onclick = () => { QZ.i++; if (QZ.i < n) quizQ(); else quizEnd(); };
+  if (QZ.mode === 'chrono') {
+    let t = 15; qTimer = setInterval(() => { t--; const el = $('#qT'); if (el) el.textContent = t + ' s'; if (t <= 3 && t > 0) sfx.tick(); if (t <= 0) { clearInterval(qTimer); toast('Temps écoulé !'); h.pick(-1); } }, 1000);
+  }
+}
+function quizEnd() {
+  const n = QZ.qs.length, p = Math.round(QZ.ok / n * 100); S.stats.quizzes++; save();
+  if (p === 100 && n >= 10) award('perfect');
+  if (p >= 70) { confetti(); sfx.win(); }
+  $('#quizBox').innerHTML = `<div class="card result"><div class="big">${QZ.ok}/${n}</div><h2>${p === 100 ? 'Sans faute, impressionnant !' : p >= 70 ? 'Très bon score !' : p >= 50 ? 'Pas mal, encore un effort !' : 'On révise et on retente !'}</h2><p class="muted">Meilleur combo : ×${QZ.best}</p>
+  ${QZ.wrong.length ? `<div style="text-align:left;margin-top:16px"><h3>À revoir</h3>${QZ.wrong.map(q => `<div class="fb bad" style="margin:8px 0"><b>${esc(q.q)}</b><br>Réponse : ${esc(q.o[0])}. ${esc(q.e)}</div>`).join('')}</div>` : ''}
+  <div class="row" style="justify-content:center;margin-top:16px"><button class="btn tom" id="qAgain">Rejouer</button>${QZ.wrong.length ? '<button class="btn sun" id="qWrong">Retenter mes erreurs</button>' : ''}<a class="btn ghost" href="#accueil">Accueil</a></div></div>`;
+  $('#qAgain').onclick = quizSetup;
+  if ($('#qWrong')) $('#qWrong').onclick = () => { QZ = {qs: shuffle(QZ.wrong), i: 0, ok: 0, combo: 0, best: 0, mode: QZ.mode, wrong: []}; quizQ(); };
+}
+
+/* ================= FLASHCARDS ================= */
+let deck = [], dIdx = 0, dMode = 'cards';
+INIT.cartes = () => { buildDeck(); paintCards(); };
+function buildDeck() { const unk = CARDS.filter(c => !S.known[c[0]]), kn = CARDS.filter(c => S.known[c[0]]); deck = shuffle(unk).concat(shuffle(kn)); dIdx = 0; }
+function paintCards() {
+  const known = CARDS.filter(c => S.known[c[0]]).length;
+  const top = `<div class="vhead"><div><h2>Flashcards</h2><p class="muted">Touche la carte pour la retourner. ${known}/${CARDS.length} cartes connues.</p></div>
+   <div class="pick" style="margin:0"><button class="pill ${dMode === 'cards' ? 'on' : ''}" data-dm="cards">Cartes</button><button class="pill ${dMode === 'list' ? 'on' : ''}" data-dm="list">Lexique</button></div></div>`;
+  if (dMode === 'list') {
+    $('#cardsBox').innerHTML = top + `<input class="search" id="glS" placeholder="Chercher une notion (ex : marge, PIB, pénurie…)" aria-label="Chercher une notion"><div class="gl" id="glL"></div>`;
+    const draw = () => { const s = $('#glS').value.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); const f = CARDS.filter(c => (c[0] + ' ' + c[1]).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').includes(s)); $('#glL').innerHTML = f.length ? f.map(c => `<div><b>${esc(c[0])}</b><br>${esc(c[1])}${c[2] ? `<br><span class="muted">${esc(c[2])}</span>` : ''}</div>`).join('') : '<div>Aucune notion trouvée.</div>'; };
+    $('#glS').addEventListener('input', draw); draw();
+  } else {
+    const c = deck[dIdx];
+    $('#cardsBox').innerHTML = top + `<div class="fc-count">Carte ${dIdx + 1} / ${deck.length}${S.known[c[0]] ? ' · déjà connue' : ''}</div>
+    <div class="fc-stage"><div class="fc" id="fc" tabindex="0" role="button" aria-label="Retourner la carte"><div class="front"><b>${esc(c[0])}</b><small>Touche pour voir la définition</small></div><div class="backf"><div>${esc(c[1])}${c[2] ? `<em>${esc(c[2])}</em>` : ''}</div></div></div></div>
+    <div class="fc-ctl"><button class="btn ghost" id="fcPrev" aria-label="Carte précédente">${icon('i-left')}</button><button class="btn" id="fcNo" style="background:var(--ko);box-shadow:0 4px 0 #8a1f1f;color:#fff">À revoir</button><button class="btn" id="fcYes" style="background:var(--ok);box-shadow:0 4px 0 #0a5a3c;color:#fff">Je sais !</button><button class="btn ghost" id="fcNext" aria-label="Carte suivante">${icon('i-right')}</button></div>
+    <p class="muted" style="text-align:center;font-size:14px;margin-top:12px">Clavier : espace pour retourner, flèches pour naviguer.</p>`;
+    const fc = $('#fc'); const flip = () => { fc.classList.toggle('flip'); sfx.flip(); };
+    fc.addEventListener('click', flip);
+    const nextC = () => { dIdx = (dIdx + 1) % deck.length; paintCards(); };
+    $('#fcPrev').onclick = () => { dIdx = (dIdx - 1 + deck.length) % deck.length; paintCards(); };
+    $('#fcNext').onclick = nextC;
+    $('#fcYes').onclick = e => { if (!S.known[c[0]]) { S.known[c[0]] = 1; save(); addXP(5, e.currentTarget); if (Object.keys(S.known).length >= 20) award('cards'); } sfx.ok(); nextC(); };
+    $('#fcNo').onclick = () => { delete S.known[c[0]]; save(); deck.push(deck.splice(dIdx, 1)[0]); if (dIdx >= deck.length) dIdx = 0; paintCards(); };
+    const kh = e => { if (current !== 'cartes' || dMode !== 'cards') return; if (e.key === ' ' && document.activeElement.tagName !== 'BUTTON') { e.preventDefault(); flip(); } if (e.key === 'ArrowRight') nextC(); if (e.key === 'ArrowLeft') $('#fcPrev').click(); };
+    document.addEventListener('keydown', kh); cleanup = () => document.removeEventListener('keydown', kh);
+  }
+  $$('[data-dm]').forEach(b => b.onclick = () => { if (cleanup) { cleanup(); cleanup = null; } dMode = b.dataset.dm; paintCards(); });
+}
+
+/* ================= HUB JEUX ================= */
+INIT.jeux = () => {
+  $('#gamesGrid').innerHTML = ACTS.filter(a => ['stand', 'chocs', 'calculs', 'methodo', 'defi', 'cartes', 'labo', 'fiche'].includes(a.v)).map(a => `<a class="stall" href="#${a.v}">${a.tag ? `<span class="tag">${a.tag}</span>` : ''}<span class="ic ${a.c}">${icon(a.ic)}</span><h3>${a.t}</h3><p>${a.d}</p></a>`).join('');
+};
+
+/* ================= CHOCS DU MARCHÉ ================= */
+let CH = null;
+INIT.chocs = () => chocsStart();
+function chocsStart() {
+  $('#chocsBox').innerHTML = `<div class="vhead"><div><h2>Chocs du marché</h2><p class="muted">Un événement arrive. Quelle courbe est touchée ? Et que lui arrive-t-il ? 10 événements, 2 choix à chaque fois.</p></div></div>
+  <div class="card"><div class="memo"><b>Rappel express</b><br>Le prix du bien lui-même change ➜ mouvement le long de la courbe.<br>Autre chose change (revenus, mode, coûts…) ➜ la courbe entière se déplace.</div><button class="btn tom" id="chGo">Lancer la partie ${icon('i-arrowR')}</button></div>`;
+  $('#chGo').onclick = () => { CH = {list: shuffle(SHOCKS).slice(0, 10), i: 0, ok: 0}; chocsQ(); };
+}
+function miniCurve(c, m, show) {
+  const col = c === 'D' ? '#ff5a3c' : '#4a63ff';
+  const base = c === 'D' ? 'M70 30L230 150' : 'M70 150L230 30';
+  const dx = m === 'droite' ? 50 : m === 'gauche' ? -50 : 0;
+  const dot = c === 'D' ? [[110, 60], [190, 120]] : [[110, 120], [190, 60]];
+  return `<svg viewBox="0 0 320 180" role="img" aria-label="Animation de la courbe"><g font-family="Nunito Sans" font-weight="800" font-size="12" fill="currentColor">
+   <path d="M40 12V165H300" fill="none" stroke="currentColor" stroke-width="2.5"/><text x="46" y="18">Prix</text><text x="250" y="178">Quantité</text>
+   <path d="${base}" stroke="${col}" stroke-width="5" stroke-linecap="round" opacity="${m !== 'mvt' && show ? .3 : 1}"/>
+   ${m !== 'mvt' ? `<g style="transition:transform .9s cubic-bezier(.3,1.4,.5,1);transform:translateX(${show ? dx : 0}px)" id="mcShift"><path d="${base}" stroke="${col}" stroke-width="5" stroke-linecap="round" opacity="${show ? 1 : 0}"/></g>` : `<g style="transition:transform 1s ease;transform:translate(${show ? (dot[1][0] - dot[0][0]) : 0}px,${show ? (dot[1][1] - dot[0][1]) : 0}px)" id="mcDot"><circle cx="${dot[0][0]}" cy="${dot[0][1]}" r="9" fill="#ffd23f" stroke="#3a2a00" stroke-width="2.5"/></g>`}
+   <text x="240" y="${c === 'D' ? 150 : 34}" fill="${col}" font-size="14">${c}</text></g></svg>`;
+}
+function chocsQ() {
+  const s = CH.list[CH.i]; let pc = null, pm = null;
+  const paint = (done) => {
+    const okC = pc === s.c, okM = pm === s.m;
+    $('#chocsBox').innerHTML = `<div class="qtop"><b>${CH.i + 1}/10</b><div class="qbar"><i style="width:${CH.i * 10}%"></i></div><span class="combo">${CH.ok} pts</span></div>
+    <div class="card"><div class="event">${esc(s.e)}</div>
+     <div class="lbl">1. Quelle courbe est concernée ?</div>
+     <div class="choice2">${[['D', 'La demande'], ['O', "L'offre"]].map(([k, t]) => `<button class="big-opt ${done ? (k === s.c ? 'good' : k === pc ? 'bad' : '') : pc === k ? 'on' : ''}" data-c="${k}" ${done ? 'disabled' : ''}>${t}</button>`).join('')}</div>
+     <div class="lbl">2. Que se passe-t-il ?</div>
+     <div class="choice3">${[['gauche', icon('i-arrowL') + ' Déplacement à gauche'], ['mvt', icon('i-slide') + ' Mouvement le long'], ['droite', 'Déplacement à droite ' + icon('i-arrowR')]].map(([k, t]) => `<button class="big-opt ${done ? (k === s.m ? 'good' : k === pm ? 'bad' : '') : pm === k ? 'on' : ''}" data-m="${k}" ${done ? 'disabled' : ''}>${t}</button>`).join('')}</div>
+     ${done ? `<div class="figbox" id="mc" style="color:var(--ink)">${miniCurve(s.c, s.m, false)}</div><div class="fb ${okC && okM ? 'good' : 'bad'}"><b>${okC && okM ? 'Exact !' : 'Pas tout à fait…'}</b> ${esc(s.x)}</div>` : ''}
+     <div class="nav2"><span></span>${done ? `<button class="btn tom" id="chNext">${CH.i === 9 ? 'Voir mon score' : 'Événement suivant'} ${icon('i-arrowR')}</button>` : `<button class="btn tom" id="chOk" ${pc && pm ? '' : 'disabled'}>Valider</button>`}</div></div>`;
+    if (!done) {
+      $$('#chocsBox [data-c]').forEach(b => b.onclick = () => { pc = b.dataset.c; paint(false); });
+      $$('#chocsBox [data-m]').forEach(b => b.onclick = () => { pm = b.dataset.m; paint(false); });
+      $('#chOk').onclick = () => {
+        const good = pc === s.c && pm === s.m;
+        if (good) { CH.ok++; S.stats.shock++; save(); sfx.ok(); if (S.stats.shock >= 15) award('shock'); } else sfx.ko();
+        paint(true); if (good) addXP(12, $('#chocsBox .fb'));
+        requestAnimationFrame(() => setTimeout(() => { const mc = $('#mc'); if (mc) mc.innerHTML = miniCurve(s.c, s.m, true); }, 60));
+        setTimeout(() => { const mc = $('#mc'); if (mc) mc.innerHTML = miniCurve(s.c, s.m, false); requestAnimationFrame(() => requestAnimationFrame(() => { const g = $('#mcShift') || $('#mcDot'); if (g) { const dx = s.m === 'droite' ? 50 : s.m === 'gauche' ? -50 : 0; g.style.transform = s.m === 'mvt' ? 'translate(80px,' + (s.c === 'D' ? 60 : -60) + 'px)' : 'translateX(' + dx + 'px)'; const p = g.querySelector('path'); if (p) p.setAttribute('opacity', 1); } })); }, 0);
+      };
+    } else {
+      $('#chNext').onclick = () => { CH.i++; if (CH.i < 10) chocsQ(); else chocsEnd(); };
+    }
+  };
+  paint(false);
+}
+function chocsEnd() {
+  if (CH.ok >= 8) { confetti(); sfx.win(); }
+  $('#chocsBox').innerHTML = `<div class="card result"><div class="big">${CH.ok}/10</div><h2>${CH.ok >= 9 ? 'Sismographe certifié !' : CH.ok >= 6 ? 'Bonne lecture des chocs !' : 'Relis la fiche « Mouvement ou déplacement » et retente !'}</h2>
+  <div class="row" style="justify-content:center;margin-top:14px"><button class="btn tom" id="chAgain">Rejouer</button><a class="btn ghost" href="#labo">Aller au labo</a></div></div>`;
+  $('#chAgain').onclick = () => { CH = {list: shuffle(SHOCKS).slice(0, 10), i: 0, ok: 0}; chocsQ(); };
+}
+
+/* ================= STAND (jeu du marchand) ================= */
+const PRODUCTS = [
+ {n:'Barquettes de fraises', u:'barquettes', col:'#ff5a3c', max:12},
+ {n:'Glaces artisanales', u:'glaces', col:'#ff8ad8', max:10, ev:{t:'Canicule ! Tout le monde veut une glace.', sh:'D+'}},
+ {n:'Sweats imprimés', u:'sweats', col:'#4a63ff', max:60},
+ {n:'Pizzas à emporter', u:'pizzas', col:'#ffb020', max:20, ev:{t:'Le prix de la farine et du fromage s’envole.', sh:'O-'}},
+ {n:'Plantes en pot', u:'plantes', col:'#11a06b', max:30, ev:{t:'Une émission déco rend les plantes ultra tendance.', sh:'D+'}}
+];
+let ST = null;
+INIT.stand = () => standIntro();
+function standIntro() {
+  $('#standBox').innerHTML = `<div class="reader"><div class="vhead"><div><h2>Tiens ton stand</h2><p class="muted">5 journées de marché, 5 produits. À chaque fois, fixe le prix qui permet de tout vendre sans pénurie : le prix d'équilibre. 3 essais par jour.</p></div></div>
+  <div class="card"><ul><li><b>Trop cher ?</b> Il te reste des invendus : c'est un <b>excédent</b>.</li><li><b>Pas assez cher ?</b> Des clients repartent les mains vides : c'est une <b>pénurie</b>.</li><li>Trouve l'équilibre au 1er essai : 20 points. Au 2ᵉ : 12. Au 3ᵉ : 6.</li><li>Attention, certains jours, un <b>événement</b> fait bouger une courbe…</li></ul><button class="btn tom" id="stGo">Ouvrir le stand ${icon('i-arrowR')}</button></div></div>`;
+  $('#stGo').onclick = () => { ST = {day: 0, score: 0, days: shuffle(PRODUCTS).map(makeDay)}; standDay(); };
+}
+function makeDay(p) {
+  const step = p.max <= 12 ? .5 : 1;
+  let pe = Math.round((p.max * (0.35 + Math.random() * 0.35)) / step) * step;
+  const Qe = rnd(30, 55), B = Qe / pe * (0.6 + Math.random() * .5), D = Qe / pe * (0.4 + Math.random() * .4);
+  let A = Qe + B * pe, C = Qe - D * pe;
+  let ev = null;
+  if (p.ev) { ev = p.ev; if (p.ev.sh === 'D+') A += Qe * .45; if (p.ev.sh === 'O-') C -= Qe * .45; pe = Math.round(((A - C) / (B + D)) / step) * step; }
+  return {p, step, A, B, C, D, pe, ev, tries: 0, log: [], done: false, price: Math.round((p.max * .5) / step) * step};
+}
+function qd(d, pr) { return Math.max(0, Math.round(d.A - d.B * pr)); }
+function qs(d, pr) { return Math.max(0, Math.round(d.C + d.D * pr)); }
+function standSvg(d) {
+  const p = d.p;
+  return `<svg viewBox="0 0 360 230" role="img" aria-label="Ton stand"><defs><pattern id="st2" width="40" height="10" patternUnits="userSpaceOnUse"><rect width="20" height="10" fill="${p.col}"/><rect x="20" width="20" height="10" fill="#fff8ef"/></pattern></defs>
+   <rect width="360" height="230" fill="#ffe9d2"/><rect x="40" y="40" width="10" height="170" fill="#8b5a2b"/><rect x="310" y="40" width="10" height="170" fill="#8b5a2b"/>
+   <path d="M24 30h312l12 34H12z" fill="url(#st2)"/><path d="M12 64q14 14 28 0t28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0z" fill="${p.col}"/>
+   <rect x="30" y="150" width="300" height="70" rx="8" fill="#1d2b6f"/>
+   ${Array.from({length: 7}, (_, i) => `<circle cx="${70 + i * 36}" cy="${138 - (i % 2) * 8}" r="15" fill="${p.col}" stroke="#1b1d33" stroke-width="2" opacity=".95"/>`).join('')}
+   <g class="swing"><path d="M180 64v20" stroke="#1b1d33" stroke-width="2"/><g transform="translate(130 82)"><path d="M0 14 14 0h86v44H14z" fill="#ffd23f" stroke="#1b1d33" stroke-width="3" stroke-linejoin="round"/><circle cx="14" cy="22" r="4" fill="#1b1d33"/><text x="58" y="30" text-anchor="middle" font-family="Unbounded" font-weight="800" font-size="17" fill="#1b1d33" id="tagP">${fmt(d.price, d.step < 1 ? 2 : 0)} €</text></g></g>
+   <text x="180" y="195" text-anchor="middle" fill="#fff8ef" font-family="Unbounded" font-weight="700" font-size="14">${esc(p.n)}</text></svg>`;
+}
+function standDay() {
+  const d = ST.days[ST.day];
+  const dec = d.step < 1 ? 2 : 0;
+  $('#standBox').innerHTML = `<div class="qtop"><b>Jour ${ST.day + 1}/5</b><div class="qbar"><i style="width:${ST.day * 20}%"></i></div><span class="combo">${ST.score} pts</span></div>
+  ${d.ev ? `<div class="fb bad" style="margin:0 0 14px"><b>Événement du jour :</b> ${esc(d.ev.t)} <span class="muted">(Quelle courbe bouge ?)</span></div>` : ''}
+  <div class="stand"><div class="stallsvg">${standSvg(d)}</div>
+   <div class="card"><div class="lbl" style="margin-top:0">Ton prix · essai ${Math.min(d.tries + 1, 3)}/3</div><div class="pricebig" id="pBig">${fmt(d.price, dec)} €</div>
+    <input type="range" id="pR" min="${d.step}" max="${d.p.max}" step="${d.step}" value="${d.price}" aria-label="Prix" ${d.done ? 'disabled' : ''}>
+    <div class="row" style="margin-top:8px"><button class="btn tom" id="sell" ${d.done ? 'disabled' : ''}>Ouvrir les ventes</button>${d.done ? `<button class="btn" id="nextDay">${ST.day === 4 ? 'Voir le bilan' : 'Jour suivant'} ${icon('i-arrowR')}</button>` : ''}</div>
+    <div id="sellRes"></div><div class="log">${d.log.map(l => `<div>${l}</div>`).join('')}</div></div></div>`;
+  const r = $('#pR');
+  r.addEventListener('input', () => { d.price = +r.value; $('#pBig').textContent = fmt(d.price, dec) + ' €'; const t = $('#tagP'); if (t) t.textContent = fmt(d.price, dec) + ' €'; });
+  if (!d.done) $('#sell').onclick = () => {
+    d.tries++; const D_ = qd(d, d.price), O_ = qs(d, d.price), sold = Math.min(D_, O_);
+    const diff = d.price - d.pe, tol = d.step * 1.01;
+    let msg, cls;
+    if (Math.abs(diff) <= tol) { const pts = [20, 12, 6][d.tries - 1]; ST.score += pts; d.done = true; msg = `<b>Équilibre trouvé !</b> À ${fmt(d.price, dec)} €, tu vends ${sold} ${d.p.u} : presque aucun invendu, presque aucun client déçu. +${pts} pts`; cls = 'good'; sfx.win(); confetti(60); addXP(pts, $('#sell')); }
+    else if (D_ < O_) { msg = `<b>Excédent :</b> ${O_ - D_} ${d.p.u} invendus. Ton prix est trop élevé ➜ baisse-le.`; cls = 'bad'; sfx.ko(); }
+    else { msg = `<b>Pénurie :</b> ${D_ - O_} clients repartent sans rien. Ton prix est trop bas ➜ monte-le.`; cls = 'bad'; sfx.ko(); }
+    if (!d.done && d.tries >= 3) { d.done = true; msg += ` <br>Le prix d'équilibre était <b>${fmt(d.pe, dec)} €</b>.`; }
+    d.log.unshift(`Essai ${d.tries} · ${fmt(d.price, dec)} € ➜ demande ${D_}, offre ${O_}`);
+    const crowd = Math.min(D_, 70), stock = Math.min(O_, 70), sc = Math.min(sold, 70);
+    standDay();
+    $('#sellRes').innerHTML = `<div class="legend" style="margin-top:12px"><span><i style="background:var(--blue)"></i>clients servis</span><span><i style="background:var(--ko)"></i>clients déçus</span><span><i style="background:var(--tom)"></i>vendus</span><span><i style="background:var(--ink2)"></i>invendus</span></div>
+     <div class="crowd">${Array.from({length: crowd}, (_, i) => `<i class="${i >= sc ? 'x' : ''}" style="animation-delay:${i * 12}ms"></i>`).join('')}</div>
+     <div class="stock">${Array.from({length: stock}, (_, i) => `<i class="${i >= sc ? 'x' : ''}" style="animation-delay:${i * 12}ms"></i>`).join('')}</div>
+     <div class="fb ${cls}">${msg}</div>`;
+  };
+  if (d.done && $('#nextDay')) $('#nextDay').onclick = () => { ST.day++; if (ST.day < 5) standDay(); else standEnd(); };
+}
+function standEnd() {
+  S.stats.merchant = Math.max(S.stats.merchant, ST.score); save();
+  if (ST.score >= 80) award('merchant');
+  if (ST.score >= 60) { confetti(); sfx.win(); }
+  $('#standBox').innerHTML = `<div class="reader"><div class="card result"><div class="big">${ST.score}/100</div><h2>${ST.score >= 80 ? 'Roi·Reine du marché !' : ST.score >= 50 ? 'Bon·ne commerçant·e !' : 'Le marché, ça s’apprend !'}</h2>
+  <p>Ce que tu as fait : en ajustant ton prix selon les invendus (excédent) ou les clients déçus (pénurie), tu as cherché le <b>prix d'équilibre</b>, là où l'offre rencontre la demande.</p><p class="muted">Record : ${S.stats.merchant} pts</p>
+  <div class="row" style="justify-content:center"><button class="btn tom" id="stAgain">Rejouer</button><a class="btn ghost" href="#jeux">Autres jeux</a></div></div></div>`;
+  $('#stAgain').onclick = () => { ST = {day: 0, score: 0, days: shuffle(PRODUCTS).map(makeDay)}; standDay(); };
+}
+
+/* ================= CALCULS ================= */
+const CALCS = [
+ () => { const pv = rnd(12, 90), cp = rnd(5, pv - 3); return {t:'Calcul de la marge', rows:[['Prix de vente d’une paire de baskets', pv + ' €'], ['Coût de production', cp + ' €']], ask:'Quelle est la marge ?', a:pv - cp, u:'€', sol:`Marge = Prix de vente − Coût de production = ${pv} − ${cp} = <b>${pv - cp} €</b>`}; },
+ () => { const t = rnd(20, 60), c = rnd(10, 40), ci = rnd(15, 50); return {t:'Coût de production', rows:[['Coût du travail (salaires)', t + ' €'], ['Coût du capital (machines)', c + ' €'], ['Consommations intermédiaires', ci + ' €']], ask:'Quel est le coût de production total ?', a:t + c + ci, u:'€', sol:`Coût de production = travail + capital + CI = ${t} + ${c} + ${ci} = <b>${t + c + ci} €</b>`}; },
+ () => { const ci = rnd(10, 60) * 100, ca = ci + rnd(5, 60) * 100; return {t:'Valeur ajoutée', rows:[['Chiffre d’affaires d’une menuiserie', fmt(ca) + ' €'], ['Consommations intermédiaires (bois, vis…)', fmt(ci) + ' €']], ask:'Quelle est la valeur ajoutée ?', a:ca - ci, u:'€', sol:`VA = CA − CI = ${fmt(ca)} − ${fmt(ci)} = <b>${fmt(ca - ci)} €</b>`}; },
+ () => { const b = rnd(8, 15) * 10, f = b + rnd(8, 15) * 10, p = f + rnd(15, 30) * 10; return {t:'PIB et double compte', rows:[['Agriculteur : vend son blé', b + ' €'], ['Meunier : achète le blé, vend la farine', f + ' €'], ['Boulanger : achète la farine, vend le pain', p + ' €']], ask:'Quelle richesse (somme des VA) a été créée ?', a:p, u:'€', sol:`VA agriculteur = ${b} ; VA meunier = ${f} − ${b} = ${f - b} ; VA boulanger = ${p} − ${f} = ${p - f}.<br>Somme des VA = <b>${p} €</b> (et pas ${b + f + p} € : ce serait un double compte).`}; },
+ () => { const v0 = rnd(20, 80) * 10, pct = pickOne([2, 4, 5, 10, 15, 20, 25, -5, -10, -20]), v1 = v0 * (1 + pct / 100); return {t:'Taux de variation', rows:[['Ventes en 2024', fmt(v0) + ' unités'], ['Ventes en 2025', fmt(v1) + ' unités']], ask:'Quel est le taux de variation (en %) ?', a:pct, u:'%', sol:`(${fmt(v1)} − ${fmt(v0)}) ÷ ${fmt(v0)} × 100 = <b>${pct > 0 ? '+' : ''}${pct} %</b>`}; },
+ () => { const pop = pickOne([2, 4, 5, 8, 10]), pibh = rnd(15, 45) * 1000, pib = pop * pibh; return {t:'PIB par habitant', rows:[['PIB d’un pays imaginaire', fmt(pib) + ' millions €'], ['Population', fmt(pop) + ' millions d’habitants']], ask:'Quel est le PIB par habitant (en €) ?', a:pibh, u:'€', sol:`PIB par habitant = PIB ÷ population = ${fmt(pib)} ÷ ${pop} = <b>${fmt(pibh)} €</b>`}; },
+ () => { const pv = rnd(30, 80), cp = rnd(10, pv - 10), hausse = rnd(2, 8); return {t:'Marge et hausse des coûts', rows:[['Prix de vente (inchangé)', pv + ' €'], ['Ancien coût de production', cp + ' €'], ['Hausse du coût des matières premières', '+' + hausse + ' €']], ask:'Quelle est la nouvelle marge ?', a:pv - cp - hausse, u:'€', sol:`Nouveau coût = ${cp} + ${hausse} = ${cp + hausse} €.<br>Marge = ${pv} − ${cp + hausse} = <b>${pv - cp - hausse} €</b> (elle a baissé de ${hausse} €).`}; }
+];
+let CA = null;
+INIT.calculs = () => { CA = {n: 0, ok: 0}; calcQ(); };
+function calcQ() {
+  const c = pickOne(CALCS)();
+  $('#calcBox').innerHTML = `<div class="vhead"><div><h2>La caisse</h2><p class="muted">Lis le ticket, calcule, tape ta réponse. Les virgules sont acceptées.</p></div><span class="combo">${CA.ok}/${CA.n} réussis</span></div>
+  <div class="ticket"><h3>${esc(c.t)}</h3><table>${c.rows.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>
+   <div class="ask">${esc(c.ask)}</div><form class="ansrow" id="cF"><input id="cIn" inputmode="decimal" autocomplete="off" placeholder="Ta réponse en ${c.u}" aria-label="Ta réponse"><button class="btn tom" type="submit">Vérifier</button></form><div id="cRes"></div></div>`;
+  $('#cIn').focus({preventScroll: true});
+  let done = false;
+  $('#cF').addEventListener('submit', e => {
+    e.preventDefault();
+    if (done) { calcQ(); return; }
+    const v = parseFloat($('#cIn').value.replace(/\s/g, '').replace(',', '.').replace('+', ''));
+    if (isNaN(v)) { toast('Tape un nombre'); return; }
+    done = true; CA.n++;
+    const ok = Math.abs(v - c.a) < 0.11;
+    if (ok) { CA.ok++; S.stats.calc++; save(); sfx.ok(); addXP(12, $('#cIn')); if (S.stats.calc >= 10) award('calc'); } else sfx.ko();
+    $('#cRes').innerHTML = `<div class="steps-sol" style="background:${ok ? '#dff6ea' : '#fde3e0'}"><b>${ok ? 'Juste !' : 'Pas tout à fait.'}</b><br>${c.sol}</div>`;
+    const b = $('#cF button'); b.textContent = 'Calcul suivant'; b.focus();
+  });
+}
+
+/* ================= MÉTHODO ================= */
+let MT = null;
+INIT.methodo = () => methStart();
+function methStart() {
+  MT = {order: [], shuffled: shuffle(INTRO_STEPS), phase: 1, ok: 0, subj: pickOne(METHODO)};
+  methOrder();
+}
+function methOrder(checked) {
+  const allSet = MT.order.length === 4;
+  $('#methBox').innerHTML = `<div class="vhead"><div><h2>Atelier méthodo</h2><p class="muted">Étape 1 : remets les 4 étapes de l'introduction dans l'ordre (touche-les une par une).</p></div></div>
+  <div class="card"><div class="order">${MT.shuffled.map(s => { const pos = MT.order.indexOf(s); const cls = checked ? (INTRO_STEPS[pos] === s ? 'good' : 'bad') : ''; return `<button class="ord ${pos > -1 ? 'set' : ''} ${cls}" data-s="${esc(s)}" ${checked ? 'disabled' : ''}><span class="n">${pos > -1 ? pos + 1 : ''}</span>${esc(s)}</button>`; }).join('')}</div>
+  ${checked ? `<div class="fb ${MT.order.every((s, i) => INTRO_STEPS[i] === s) ? 'good' : 'bad'}"><b>${MT.order.every((s, i) => INTRO_STEPS[i] === s) ? 'Parfait !' : 'Le bon ordre :'}</b> ${INTRO_STEPS.map((s, i) => (i + 1) + '. ' + s).join(' · ')} — retiens A-D-R-A.</div>` : ''}
+  <div class="nav2"><button class="btn ghost" id="mReset" ${checked ? 'style="visibility:hidden"' : ''}>Effacer</button>${checked ? `<button class="btn tom" id="mNext">Étape 2 ${icon('i-arrowR')}</button>` : `<button class="btn tom" id="mCheck" ${allSet ? '' : 'disabled'}>Vérifier</button>`}</div></div>`;
+  if (!checked) {
+    $$('#methBox .ord').forEach(b => b.onclick = () => { const s = b.dataset.s; const i = MT.order.indexOf(s); if (i > -1) MT.order.splice(i, 1); else MT.order.push(s); sfx.flip(); methOrder(); });
+    $('#mReset').onclick = () => { MT.order = []; methOrder(); };
+    $('#mCheck').onclick = () => { const good = MT.order.every((s, i) => INTRO_STEPS[i] === s); if (good) { MT.ok++; sfx.ok(); addXP(15, $('#mCheck')); } else sfx.ko(); methOrder(true); };
+  } else $('#mNext').onclick = () => { MT.phase = 0; methPick(); };
+}
+function methPick() {
+  const st = [['acc', 'Choisis la meilleure phrase d’accroche', 'Une bonne accroche pose une question qui éveille la curiosité, sans recopier le sujet.'], ['ref', 'Choisis la meilleure reformulation de la problématique', 'On redit la question avec d’autres mots, sans recopier le sujet.'], ['plan', 'Choisis la meilleure annonce de plan', 'Deux grandes parties qui répondent au sujet, sans « introduction » ni avis personnel.']][MT.phase];
+  $('#methBox').innerHTML = `<div class="vhead"><div><h2>Atelier méthodo</h2><p class="muted">Étape 2 · ${MT.phase + 1}/3 — Sujet : <b>${esc(MT.subj.s)}</b></p></div></div><div class="card" id="mQ"></div><div class="nav2"><span></span><button class="btn tom" id="mN" style="visibility:hidden">Suivant ${icon('i-arrowR')}</button></div>`;
+  const h = renderQCM($('#mQ'), {q: st[1], o: MT.subj[st[0]], e: st[2]}, (ok, el) => { if (ok) { MT.ok++; addXP(10, el); } $('#mN').style.visibility = 'visible'; });
+  cleanup = h.cancel;
+  $('#mN').onclick = () => { MT.phase++; if (MT.phase < 3) methPick(); else methEnd(); };
+}
+function methEnd() {
+  if (MT.ok === 4) award('methodo');
+  if (MT.ok >= 3) { confetti(); sfx.win(); }
+  $('#methBox').innerHTML = `<div class="card result"><div class="big">${MT.ok}/4</div><h2>${MT.ok === 4 ? 'Introduction parfaite !' : 'Continue, tu progresses !'}</h2><p>Rappel : <b>A</b>ccroche · <b>D</b>éfinitions · <b>R</b>eformulation · <b>A</b>nnonce du plan (2 parties, 4 sous-parties).</p><div class="row" style="justify-content:center"><button class="btn tom" id="mAgain">Nouveau sujet</button><a class="btn ghost" href="#cours">Revoir le cours</a></div></div>`;
+  $('#mAgain').onclick = methStart;
+}
+
+/* ================= DÉFI FINAL (boss) ================= */
+let BS = null;
+const bossSvg = hp => `<svg viewBox="0 0 200 150" style="width:150px;height:auto;display:block;margin:0 auto" aria-hidden="true">
+ <ellipse cx="100" cy="140" rx="60" ry="8" fill="#000" opacity=".15"/>
+ <g class="${hp > 0 ? 'swing b' : ''}" style="transform-origin:100px 20px">
+  <path d="M40 120c-12-50 10-95 60-95s72 45 60 95z" fill="${hp > 0 ? '#7a3cff' : '#999'}"/>
+  <path d="M60 30l-12-22 24 14M140 30l12-22-24 14" fill="${hp > 0 ? '#7a3cff' : '#999'}"/>
+  <circle cx="78" cy="70" r="14" fill="#fff"/><circle cx="122" cy="70" r="14" fill="#fff"/>
+  ${hp > 0 ? '<circle cx="82" cy="72" r="6" fill="#1b1d33"/><circle cx="118" cy="72" r="6" fill="#1b1d33"/><path d="M64 52l24 8M136 52l-24 8" stroke="#1b1d33" stroke-width="5" stroke-linecap="round"/><path d="M78 100q22 14 44 0" stroke="#1b1d33" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M85 103l4 8 5-6 5 7 5-7 5 6 4-8" fill="#fff"/>' : '<path d="M72 64l12 12M84 64l-12 12M116 64l12 12M128 64l-12 12" stroke="#1b1d33" stroke-width="4" stroke-linecap="round"/><path d="M80 106q20-10 40 0" stroke="#1b1d33" stroke-width="5" fill="none" stroke-linecap="round"/>'}
+  <text x="100" y="135" text-anchor="middle" font-family="Unbounded" font-weight="800" font-size="13" fill="#fff">€€€</text></g></svg>`;
+function shockToQ(s) {
+  const lab = (c, m) => m === 'mvt' ? `Mouvement le long de ${c === 'D' ? 'la demande' : "l'offre"}` : `${c === 'D' ? 'Demande' : 'Offre'} : déplacement à ${m}`;
+  const all = [['D', 'droite'], ['D', 'gauche'], ['O', 'droite'], ['O', 'gauche'], [s.c, 'mvt']];
+  const others = shuffle(all.filter(([c, m]) => !(c === s.c && m === s.m))).slice(0, 3).map(([c, m]) => lab(c, m));
+  return {q: s.e, o: [lab(s.c, s.m), ...others], e: s.x};
+}
+INIT.defi = () => defiIntro();
+function defiIntro() {
+  $('#defiBox').innerHTML = `<div class="card result">${bossSvg(1)}<h2>Le Boss Inflato t'attend</h2><p>12 questions sur tout le chapitre, 20 secondes chacune. Chaque bonne réponse lui retire un point de vie. Tu as <b>3 cœurs</b> : à toi de le vaincre avant de tous les perdre !</p><button class="btn tom" id="bGo">Affronter Inflato ${icon('i-arrowR')}</button></div>`;
+  $('#bGo').onclick = () => { const qs = shuffle(QUIZ).slice(0, 8).concat(shuffle(SHOCKS).slice(0, 4).map(shockToQ)); BS = {qs: shuffle(qs), i: 0, hp: 12, lives: 3}; defiQ(); };
+}
+let bTimer = null;
+function defiQ() {
+  clearInterval(bTimer);
+  const q = BS.qs[BS.i];
+  $('#defiBox').innerHTML = `<div class="card"><div class="qtop"><div class="hearts">${[0, 1, 2].map(i => `<svg style="color:${i < BS.lives ? 'var(--tom)' : 'var(--line)'}"><use href="#i-heart"/></svg>`).join('')}</div><div class="qbar" title="Vie d'Inflato"><i style="width:${BS.hp / 12 * 100}%;background:#7a3cff"></i></div><span class="timer" id="bT">20 s</span></div>${bossSvg(BS.hp)}<div id="bQ"></div><div class="nav2"><span></span><button class="btn tom" id="bN" style="visibility:hidden">Suite ${icon('i-arrowR')}</button></div></div>`;
+  const h = renderQCM($('#bQ'), q, (ok, el) => {
+    clearInterval(bTimer);
+    if (ok) { BS.hp--; addXP(15, el); } else BS.lives--;
+    $('#bN').style.visibility = 'visible'; $('#bN').focus();
+  });
+  cleanup = () => { h.cancel(); clearInterval(bTimer); };
+  let t = 20;
+  bTimer = setInterval(() => { t--; const el = $('#bT'); if (el) el.textContent = t + ' s'; if (t <= 3 && t > 0) sfx.tick(); if (t <= 0) { clearInterval(bTimer); toast('Temps écoulé !'); h.pick(-1); } }, 1000);
+  $('#bN').onclick = () => { BS.i++; if (BS.lives <= 0 || BS.hp <= 0 || BS.i >= BS.qs.length) defiEnd(); else defiQ(); };
+}
+function defiEnd() {
+  const win = BS.hp <= 0 || (BS.lives > 0 && BS.i >= BS.qs.length && BS.hp <= 2);
+  if (win) { award('boss'); confetti(200); sfx.win(); addXP(50); } else sfx.ko();
+  $('#defiBox').innerHTML = `<div class="card result">${bossSvg(win ? 0 : 1)}<h2>${win ? 'Inflato est vaincu !' : 'Inflato a gagné cette manche…'}</h2><p>${win ? 'Tu maîtrises le chapitre. Champion·ne du marché !' : 'Révise les points faibles (quiz, chocs du marché) puis reviens le défier.'}</p><p class="muted">Points de vie restants d'Inflato : ${Math.max(BS.hp, 0)}/12 · Cœurs restants : ${Math.max(BS.lives, 0)}</p><div class="row" style="justify-content:center"><button class="btn tom" id="bAgain">Rejouer</button><a class="btn ghost" href="#quiz">S'entraîner au quiz</a></div></div>`;
+  $('#bAgain').onclick = defiIntro;
+}
+
+/* ================= FICHE ================= */
+INIT.fiche = () => {
+  $('#ficheBox').innerHTML = `
+  <section><h3>1. Le marché</h3><ul><li>Lieu de rencontre <b>réel ou virtuel</b> entre l'offre (entreprises) et la demande (ménages).</li><li>Physique ou virtuel ; local, national, mondial ; concurrentiel ou monopolistique.</li><li>Rôle : confronter O et D ➜ <b>prix d'équilibre</b>.</li></ul></section>
+  <section><h3>2. La demande</h3><ul><li>Quantité que les agents sont prêts à acheter à un prix donné, sur une période donnée.</li><li><b>Loi</b> : prix ↑ ➜ quantité demandée ↓ ➜ courbe <b>décroissante</b>.</li><li>Prix du bien qui change ➜ <b>mouvement le long</b> de la courbe.</li><li>Autre facteur ➜ <b>déplacement</b> : revenus, goûts / mode, prix des <b>substituts</b> (↑ ➜ D à droite), prix des <b>compléments</b> (↑ ➜ D à gauche).</li></ul></section>
+  <section><h3>3. L'offre</h3><ul><li>Quantité que les producteurs sont prêts à vendre à un prix donné, sur une période donnée.</li><li><b>Loi</b> : relation positive prix / quantité offerte ➜ courbe <b>croissante</b> (bénéfices, nouveaux producteurs).</li><li>Coûts ↑ ➜ offre à gauche ; progrès technique, nouveaux producteurs ➜ offre à droite.</li></ul></section>
+  <section><h3>4. Coût de production et marge</h3><ul><li>Coût de production = coût du <b>travail</b> (salaires, primes) + coût du <b>capital</b> (équipements) + <b>consommations intermédiaires</b>.</li><li><b>Marge = Prix de vente − Coût de production</b>.</li><li>Coûts ↑ à prix égal ➜ marge ↓ ; prix ↑ à coûts égaux ➜ marge ↑.</li><li>Le prix dépend aussi de la qualité, des goûts, de la tendance.</li></ul></section>
+  <section><h3>5. L'équilibre</h3><ul><li>Offre = demande à l'intersection des courbes (P*, Q*).</li><li>Prix trop haut ➜ <b>excédent</b> ➜ le prix baisse. Prix trop bas ➜ <b>pénurie</b> ➜ le prix monte.</li><li>D ➜ droite : P* ↑ Q* ↑ · O ➜ gauche : P* ↑ Q* ↓.</li></ul></section>
+  <section><h3>6. Croissance et PIB</h3><ul><li>Croissance = hausse <b>durable</b> de la production ; mesurée par le taux de croissance du <b>PIB en volume</b>.</li><li>PIB = somme des <b>valeurs ajoutées</b> sur un territoire en 1 an. <b>VA = CA − CI</b> (évite le double compte).</li><li>PIB nominal / en volume / par habitant.</li><li>Taux de variation = (VA − VD) ÷ VD × 100.</li><li>Limites : bénévolat, travail domestique, inégalités, environnement.</li></ul></section>
+  <section><h3>7. Méthodo : l'introduction</h3><ul><li><b>A</b>ccroche (question)</li><li><b>D</b>éfinitions des notions</li><li><b>R</b>eformulation de la problématique</li><li><b>A</b>nnonce du plan : 2 parties, 4 sous-parties</li></ul></section>
+  <section><h3>Les pièges à éviter</h3><ul><li>Confondre mouvement le long et déplacement de la courbe.</li><li>Substitut ≠ complément.</li><li>Additionner les chiffres d'affaires au lieu des valeurs ajoutées.</li><li>Recopier le sujet au lieu de le reformuler.</li></ul></section>`;
+};
+$('#printBtn').addEventListener('click', () => { try { window.print(); } catch (e) {} setTimeout(() => toast('Si rien ne s’ouvre, utilise « Imprimer » dans le menu du navigateur.'), 800); });
+
+/* ================= DÉMARRAGE ================= */
+paintSound(); paintHeader();
+if (streak() >= 3) award('streak');
+route();
+}
+</script>
+</body>
+</html>
